@@ -15,8 +15,8 @@ function rank(t: Talk) {
   const l = COND.filter(c => c.sy).map(c => {
     const sy = c.sy.split(' '), w = (i: number) => (i < 2 ? 2 : 1), hit = sy.filter(s => t.yes.includes(s)), v = sy.reduce((a, s, i) => a + (t.yes.includes(s) ? w(i) : t.no.includes(s) ? -.7 * w(i) : 0), 0)
     return { c, hit, v: sy.slice(0, 2).some(s => t.yes.includes(s)) ? v / Math.sqrt(sy.reduce((a, _, i) => a + w(i), 1)) * (1 + .25 * (hit.length - 1)) : 0 }
-  }).filter(x => x.v > 0).sort((a, b) => b.v - a.v)
-  return l.filter(x => (x.v >= l[0].v * .5 || (l[0].hit.length < 2 && x.v >= l[0].v * .3)) && (l[0].hit.length < 3 || x.hit.length > 1)).slice(0, 3)
+  }).filter(x => x.v > 0).sort((a, b) => +(b.hit.length > 1) - +(a.hit.length > 1) || b.v - a.v)
+  return l.filter(x => (x.v >= l[0].v * .5 || (l[0].hit.length < 2 && x.v >= l[0].v * .3)) && (l[0].hit.length < 2 || x.hit.length > 1)).slice(0, 3)
 }
 const lower = (s: string) => s[0].toLocaleLowerCase('tr') + s.slice(1)
 const listed = (k: string[]) => k.map(s => SYM[s][0]).join(', ')
@@ -28,7 +28,7 @@ export function sections(c: Cond, topic?: keyof Cond): Reply {
   return { kind: 'info', text: topic ? c.n : c.is.startsWith(c.n.split(' ')[0]) ? c.is : `${c.n}: ${c.is}`, sec: secs.slice(0, topic ? 2 : 6), doc: c.spec, em: c.em, more: topic ? left.map(t => ({ sx: 'Belirtileri neler?', bul: 'Bulaşıcı mı?', why: 'Nedenleri neler?', dx: 'Tanı nasıl konur?', care: 'Ne yapabilirim?' } as Record<string, string>)[t[0]]).filter(Boolean) : ['Bende de bu belirtiler var', 'Nasıl randevu alırım?'] }
 }
 function conclude(t: Talk, mem: Memory): Reply {
-  const r = rank(t), top = r[0], spec = t.child ? 'cocuk' : t.preg ? 'kadin' : top && (t.yes.length > 1 || r.length === 1) ? top.c.spec : SYM[t.yes[0]][2]; mem.talk = undefined; mem.spec = spec; mem.cond = top?.c.n
+  const r = rank(t), top = r[0], spec = t.child ? 'cocuk' : t.preg ? 'kadin' : top && (top.hit.length > 1 || r.length === 1) ? top.c.spec : SYM[t.yes[0]][2]; mem.talk = undefined; mem.spec = spec; mem.cond = top?.c.n
   const sec: [string, string][] = []
   if (r.length) sec.push(['Bu şikâyetler nelerde görülür', r.map(x => `• ${x.c.n}: ${x.hit.length > 1 ? 'uyan belirtiler ' + listed(x.hit) : lower(x.c.sx.split('.')[0])}.`).join('\n')], ['Şimdilik ne yapabilirsin', top.c.care], ['Beklemeden başvur', (t.child && t.yes.includes('ates') ? 'Üç aylıktan küçük bebekte 38 derece ve üstü ateş varsa hemen. ' : '') + top.c.when])
   const now = t.yes.includes('sagalt') && t.yes.some(k => ['bulanti', 'kusma', 'ates'].includes(k))
@@ -57,7 +57,7 @@ export function health(q: string, mem: Memory, data: boolean): Reply | null {
     if (!about && !(cond && topic) && !data && (done || y || n || d || s.yes.length || s.no.length)) {
       t.q = undefined; if (d) t.days = d
       if (a.t === 'flag' && y) { mem.talk = undefined; return a.k === 'mutsuz' ? { kind: 'urgent', text: CRISIS_TEXT } : { kind: 'urgent', text: 'Bu belirtiler acil değerlendirme gerektirir. Hemen 112’yi ara ya da birinin seni en yakın acil servise götürmesini iste. Araba kullanma ve doluluğa bakarak bekleme: acil servis hastaları tıbbi önceliğe göre alır.' } }
-      if (a.t === 'sym' && a.k) { if (y) t.yes.push(a.k); else if (n || done) t.no.push(a.k) }
+      if (a.t === 'sym' && a.k) { if (y) t.yes.push(a.k); else if (n) t.no.push(a.k) }
       for (const k of s.yes) if (!t.yes.includes(k)) t.yes.push(k); for (const k of s.no) if (!t.no.includes(k)) t.no.push(k)
       return done && a.t !== 'flag' && /sonuc|gec\b/.test(q) ? conclude(t, mem) : ask(t, mem)
     }
