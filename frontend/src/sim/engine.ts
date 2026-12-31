@@ -1,6 +1,7 @@
-import { CFG, DEPTS, HOSP, dname, type HospCfg } from '../config'
+import { CFG, DEPTS, HOSP, dname, setCustom, type HospCfg } from '../config'
+import { buildHospital } from './hospital'
 import { predict } from './forecast'
-import type { Alert, Command, DeptSnap, Flow, HospSnap, Snapshot, Triage, WhatIfCol, WhatIfReq, WhatIfRes } from './types'
+import type { Alert, Command, DeptSnap, Flow, HospSnap, HourRow, Snapshot, Triage, WhatIfCol, WhatIfReq, WhatIfRes } from './types'
 
 /** Hasta bazlı, olay güdümlü hastane simülasyonu. Süre birimi: dakika. backend/app/engine.py ile aynı kuralları izler. */
 interface P { t: number; done: number; tri: Triage | null; seen: number }
@@ -73,7 +74,7 @@ export class Engine {
   active(k: string, d: Dept) {
     if (BED.has(k)) return d.servers
     const h = this.hour()
-    if (k === 'acil') { const r = prof(CFG.edProfile, h) / prof(CFG.edProfile, CFG.startHour); return d.servers * clip(r ** .9, .45, 1.45) * (1 + clip((this.people(d) / d.cap - .85) * 1.5, 0, .7)) }
+    if (k === 'acil') { const r = prof(CFG.edProfile, h) / prof(CFG.edProfile, CFG.startHour); return d.servers * clip(r ** .9, .75, 1.45) * (1 + clip((this.people(d) / d.cap - .85) * 1.5, 0, .7)) }
     if (DEPTS[k].always) return Math.max(1, d.servers * (h > 7.5 && h < 18 ? 1 : .6))
     return h > 7.9 && h < 21 ? d.servers : 0
   }
@@ -145,6 +146,8 @@ export class Engine {
     if (c.type === 'speed') this.speed = c.value
     else if (c.type === 'pause') this.paused = c.value
     else if (c.type === 'add') { const h = this.hs[c.hosp]; const n = c.n; this.send(h, 'acil', Math.round(n * .4), 10); this.send(h, 'kayit', Math.round(n * .3), 10); this.send(h, 'dahiliye', Math.round(n * .15), 10); this.send(h, 'cocuk', n - Math.round(n * .4) - Math.round(n * .3) - Math.round(n * .15), 10); this.note(c.hosp, `${n} yeni hasta hastaneye giriş yapıyor`) }
+    else if (c.type === 'hospital') { const h = buildHospital(c.form); setCustom([...CFG.hospitals.filter(x => x.custom && x.id !== h.id), h]); this.hs[h.id] = this.init(h) }
+    else if (c.type === 'removeHospital') { if (HOSP[c.id]?.custom) { setCustom(CFG.hospitals.filter(x => x.custom && x.id !== c.id)); delete this.hs[c.id]; this.log = this.log.filter(l => l.hosp !== c.id) } }
     else if (c.type === 'scenario') this.scenario(c.hosp, c.kind)
     else if (c.type === 'staff') { this.staff(this.hs[c.hosp], c.dept, c.delta); this.note(c.hosp, `${dname(c.dept)}: personel ${c.delta > 0 ? '+' : ''}${c.delta}`) }
   }
@@ -160,7 +163,7 @@ export class Engine {
   dsnap(h: Hosp, k: string): DeptSnap {
     const d = h.depts[k], thr = this.thr(k, d), in15 = this.inflow(h, k, 15), in60 = this.inflow(h, k, 60), n = this.people(d), act = this.active(k, d)
     const bed = BED.has(k), wcap = Math.max(1, d.cap - d.servers), out60 = Math.min(n + in60, bed ? d.busy.length / d.service * 60 : thr)
-    return { waiting: d.waiting.length, inService: d.busy.length, servers: Math.round(d.servers), staff: k === 'acil' ? h.doctors : Math.max(1, Math.round(d.servers / d.perStaff)), occ: n / d.cap, waitOcc: bed ? 0 : d.waiting.length / wcap, avgWait: d.waiting.length ? act ? d.waiting.length / thr * 60 : 0 : 0, perHour: thr, in15, cap15: thr / 4, occ60: Math.max(0, n + in60 - out60) / d.cap, open: act > 0 }
+    return { waiting: d.waiting.length, inService: d.busy.length, servers: Math.round(d.servers), staff: k === 'acil' ? h.doctors : Math.max(1, Math.round(d.servers / d.perStaff)), occ: n / d.cap, waitOcc: bed ? 0 : d.waiting.length / wcap, avgWait: d.waiting.length ? act ? d.waiting.length / thr * 60 : 0 : 0, perHour: thr, in15, cap15: thr / 4, occ60: Math.max(bed ? 0 : in60 * d.service / 60, n + in60 - out60) / d.cap, open: act > 0 }
   }
   features(h: Hosp) {
     const a = h.depts.acil, hr = this.hour(), w = 2 * Math.PI * hr / 24, H = h.hist, at = (m: number) => H[Math.max(0, H.length - 1 - Math.round(m / 5))].v
@@ -181,9 +184,26 @@ export class Engine {
     }
     s.alerts = alerts(s, this.day0 + this.t * 6e4); return s
   }
-  snapshot(): Snapshot { return { t: this.day0 + this.t * 6e4, speed: this.speed, paused: this.paused, weather: this.weather, hospitals: Object.fromEntries(Object.values(this.hs).map(h => [h.id, this.hsnap(h)])), log: this.log.map(l => ({ ...l, t: this.day0 + l.t * 6e4 })) } }
+  snapshot(): Snapshot { return { t: this.day0 + this.t * 6e4, speed: this.speed, paused: this.paused, weather: this.weather, hospitals: Object.fromEntries(Object.values(this.hs).map(h => [h.id, this.hsnap(h)])), log: this.log.map(l => ({ ...l, t: this.day0 + l.t * 6e4 })), custom: CFG.hospitals.filter(h => h.custom) } }
 
   fork(id: string, seed: number) { const e = Object.create(Engine.prototype) as Engine; Object.assign(e, { t: this.t, speed: 1, paused: false, log: [], seed, weather: this.weather, day0: this.day0, nextEvent: Infinity, lastHist: this.t, hs: { [id]: structuredClone(this.hs[id]) } }); return e }
+  /** Hastanenin kopyasını 24 saat ileri çalıştırır, her tam saatte doluluğu kaydeder. */
+  hours(id: string, runs = 5): HourRow[] {
+    const rows: HourRow[] = Array.from({ length: 24 }, () => ({ t: 0, occ: 0, depts: {} }))
+    for (let r = 0; r < runs; r++) {
+      const e = this.fork(id, 500 + r * 91), first = 60 - (this.t % 60)
+      for (let i = 0; i < 24; i++) {
+        if (i) e.advance(i === 1 ? first : 40, id)
+        const row = rows[i], n = i ? 3 : 1; row.t = this.day0 + e.t * 6e4      // tam saatin çevresindeki 20 dakikanın ortalaması
+        for (let q = 0; q < n; q++) {
+          if (q) e.advance(10, id)
+          const h = e.hs[id]; row.occ += e.general(h) / runs / n
+          for (const k in h.depts) row.depts[k] = q ? row.depts[k] === null ? null : row.depts[k] + e.occ(h.depts[k]) / runs / n : e.active(k, h.depts[k]) > 0 ? (row.depts[k] ?? 0) + e.occ(h.depts[k]) / runs / n : null
+        }
+      }
+    }
+    return rows
+  }
   whatIf(q: WhatIfReq, runs = 16): WhatIfRes {
     const col = (e: Engine): WhatIfCol => { const h = e.hs[q.hosp], s = e.dsnap(h, q.dept); return { wait: s.avgWait, perHour: s.perHour, occ: s.occ, waiting: s.waiting } }
     const N = Math.round(q.minutes / 5), sum = [0, 1].map(() => Array(N + 1).fill(0) as number[]), acc = [0, 1].map(() => ({ wait: 0, perHour: 0, occ: 0, waiting: 0 })), oth = [0, 1].map(() => ({}) as Record<string, number>)

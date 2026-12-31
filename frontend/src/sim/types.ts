@@ -1,3 +1,4 @@
+import type { HospCfg, PlanId } from '../config'
 export type Triage = 'green' | 'yellow' | 'red'
 export interface Room { name: string; floor: number; room: [number, number, number, number]; service: number; always: boolean }
 export interface DeptSnap {
@@ -12,8 +13,14 @@ export interface HospSnap {
   depts: Record<string, DeptSnap>; ed: EdSnap; flows: Flow[]; exits1h: number; transit: Flow[]
   forecast: { h: number; v: number; e: number }[]; history: { t: number; v: number; g: number }[]; alerts: Alert[]
 }
-export interface Snapshot { t: number; speed: number; paused: boolean; weather: { temp: number; rain: boolean; flu: number; holiday: boolean; dow: number }; hospitals: Record<string, HospSnap>; log: { t: number; hosp: string; text: string }[] }
+export interface Snapshot { t: number; speed: number; paused: boolean; weather: { temp: number; rain: boolean; flu: number; holiday: boolean; dow: number }; hospitals: Record<string, HospSnap>; log: { t: number; hosp: string; text: string }[]; custom: HospCfg[] }
+/** Yönetimin doldurduğu hastane formu; ayrıntılı yapı sim/hospital.ts içinde bundan üretilir. */
+export interface HospForm { id: string; name: string; city: string; district: string; plan: PlanId; lat: number; lon: number; capacity: number; occ: number; depts: string[] }
+/** Sonraki 24 saat: i saat sonraki tahmini doluluk (0-1). Kapalı bölümde değer yoktur. */
+export interface HourRow { t: number; occ: number; depts: Record<string, number | null> }
 export type Command =
+  | { type: 'hospital'; form: HospForm }
+  | { type: 'removeHospital'; id: string }
   | { type: 'add'; hosp: string; n: number }
   | { type: 'scenario'; hosp: string; kind: 'kaza' | 'grip' | 'mr' | 'kan' }
   | { type: 'staff'; hosp: string; dept: string; delta: number }

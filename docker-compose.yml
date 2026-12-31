@@ -16,6 +16,7 @@ services:
       DATABASE_URL: postgresql+psycopg2://medpulse:${POSTGRES_PASSWORD:-medpulse}@db:5432/medpulse
       MEDPULSE_ADMIN_PASSWORD: ${MEDPULSE_ADMIN_PASSWORD:-medpulse-demo}
       MEDPULSE_ORIGINS: ${MEDPULSE_ORIGINS:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports: ["8000:8000"]
     depends_on: { db: { condition: service_healthy } }
 volumes: { veri: {} }

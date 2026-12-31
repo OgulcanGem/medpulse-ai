@@ -1,6 +1,7 @@
 """Acil servis yoğunluk tahmini: sentetik geçmiş üretir, XGBoost eğitir, modeli tarayıcının da okuyabildiği JSON'a yazar.
 Kullanım: python -m app.train   (backend/ içinden)"""
 import json, pathlib, numpy as np, xgboost as xgb
+from . import hospital
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 CFG=json.loads((ROOT/'shared/config.json').read_text('utf8'))
 HOR=[30,60,120,180]; STEP=5
@@ -11,7 +12,7 @@ def shift(r): return np.clip(r**.9,.45,1.45)   # vardiya: personel, beklenen yü
 def surge(o): return 1+np.clip((o-.85)*1.5,0,.7)    # doluluk artınca hızlı bakı alanı açılır
 def history(days=720,seed=11):
     """5 hastane × gün: simülasyon motoruyla aynı kuyruk dinamiği, 5 dakikalık adımlar."""
-    r=np.random.default_rng(seed); hs=CFG['hospitals']; n=len(hs)*24; T=days*1440//STEP; warm=288
+    r=np.random.default_rng(seed); hs=[h for h in CFG['hospitals'] if h['id'] in hospital.ORDER]; n=len(hs)*24; T=days*1440//STEP; warm=288
     hi=np.arange(n)%len(hs); d=[h['depts']['acil'] for h in hs]
     cap=np.array([(x['waiting']+x['inService'])/x['occ'] for x in d])[hi]; srv=np.array([x['inService'] for x in d])[hi]; lam=np.array([h['ed']['in1h'] for h in hs])[hi]
     small=np.array([h['ed']['in1h']<20 for h in hs])[hi]*1.; ms0=CFG['departments']['acil']['service']; start=CFG['startHour']; norm=profile(CFG['edProfile'],np.array([start]))[0]

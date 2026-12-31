@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { planOf } from '../config'
 import { getState } from '../store'
 import { level } from '../level'
 
@@ -9,7 +10,9 @@ import { level } from '../level'
 const SKY = { day: new THREE.Color('#8fd3c8'), dusk: new THREE.Color('#c98f7c'), night: new THREE.Color('#0a3a3b') }
 const TINT = { day: new THREE.Color(1, 1, 1), dusk: new THREE.Color(.95, .74, .66), night: new THREE.Color(.34, .46, .56) }
 /** Hastaneyi başlığın ve panellerin arkasından boş alana kaydıran görüntü ofseti (genişlik, yükseklik oranı). */
-const SHIFT: Record<string, [number, number]> = { harita: [-.27, .3], ikiz: [-.16, .16], acil: [-.14, .1], tahmin: [-.22, .16], akis: [-.12, .1], simulasyon: [-.1, .12], veri: [-.2, .06] }
+const SHIFT: Record<string, [number, number]> = { harita: [-.27, .3], ikiz: [-.16, .16], acil: [-.14, .1], tahmin: [-.22, .16], akis: [-.12, .1], simulasyon: [-.1, .12], veri: [-.2, .06], saatler: [-.2, .14], asistan: [-.24, .06], hastaneler: [-.2, .14] }
+/** GLB'de kamerası olmayan sayfaların açıları (konum, bakış noktası). */
+const EXTRA: Record<string, [number, number, number, number, number, number]> = { saatler: [-44, 24, 34, -2, 4, 0], asistan: [27, 9, 36, 1, 6, 0], hastaneler: [50, 34, -30, 0, 3, 0] }
 export default function Backdrop({ page, onReady }: { page: string; onReady: (p: number) => void }) {
   const box = useRef<HTMLDivElement>(null), pg = useRef(page); pg.current = page
   useEffect(() => {
@@ -21,7 +24,16 @@ export default function Backdrop({ page, onReady }: { page: string; onReady: (p:
     const hemi = new THREE.HemisphereLight('#e8fffa', '#2c7f77', 2.1), sun = new THREE.DirectionalLight('#fff1d8', 2.4); sun.position.set(-30, 50, 24); sc.add(hemi, sun)
     const clouds: { o: THREE.Object3D; m: THREE.Material }[] = [], baked: { m: THREE.MeshBasicMaterial; g: number }[] = [], tint = new THREE.Color(1, 1, 1), beacons: THREE.Mesh[] = []
     let mixer: THREE.AnimationMixer | null = null, pulse: THREE.ShaderMaterial | null = null, ring: THREE.MeshBasicMaterial | null = null, raf = 0, dead = false
-    const pose: Record<string, { p: THREE.Vector3; t: THREE.Vector3 }> = {}, P = new THREE.Vector3(46, 27, 52), T = new THREE.Vector3(9, 3, -2)
+    const pose: Record<string, { p: THREE.Vector3; t: THREE.Vector3 }> = Object.fromEntries(Object.entries(EXTRA).map(([k, v]) => [k, { p: new THREE.Vector3(v[0], v[1], v[2]), t: new THREE.Vector3(v[3], v[4], v[5]) }])), P = new THREE.Vector3(46, 27, 52), T = new THREE.Vector3(9, 3, -2)
+    // Seçili hastanenin binası: ilk seçildiğinde yüklenir, eskisi yere iner, yenisi yükselir.
+    const blds: Record<string, THREE.Object3D | 'yok'> = {}; let shown = 'ana', rise = 1, heli: THREE.Object3D | null = null
+    function building(dt: number) {
+      const want = planOf(getState().hosp).building ?? 'ana'; if (!blds.ana) return
+      if (!blds[want]) { blds[want] = 'yok'; new GLTFLoader().load(want, g => { if (dead) return; g.scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { const map = (m.material as THREE.MeshStandardMaterial).map!; map.anisotropy = 8; const b = new THREE.MeshBasicMaterial({ map }); m.material = b; baked.push({ m: b, g: 1.5 }) } }); g.scene.visible = false; sc.add(g.scene); blds[want] = g.scene; if (still) frame(0) }, undefined, () => {}) }
+      const go = blds[want] !== 'yok' ? want : shown, cur = blds[shown] as THREE.Object3D
+      if (go !== shown) { rise -= still ? 1 : dt * 2.2; if (rise <= .02) { cur.visible = false; shown = go; rise = still ? 1 : .02 } } else rise = Math.min(1, rise + dt * 1.3)
+      const o = blds[shown] as THREE.Object3D; o.visible = true; o.scale.y = Math.max(.02, 1 - (1 - rise) ** 3); if (heli) heli.visible = !shown.includes('ilce')
+    }
     // yağış
     const N = small ? 500 : 1100, pos = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 90; pos[i * 3 + 1] = Math.random() * 45; pos[i * 3 + 2] = (Math.random() - .5) * 90 }
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(pos, 3))
@@ -33,7 +45,9 @@ export default function Backdrop({ page, onReady }: { page: string; onReady: (p:
       g.scene.traverse(o => {
         if (o.name.startsWith('Kamera_')) { const k = o.name.slice(7); (pose[k] ??= { p: new THREE.Vector3(), t: new THREE.Vector3() }).p.setFromMatrixPosition(o.matrixWorld) }
         if (o.name.startsWith('Hedef_')) { const k = o.name.slice(6); (pose[k] ??= { p: new THREE.Vector3(), t: new THREE.Vector3() }).t.setFromMatrixPosition(o.matrixWorld) }
+        if (o.name === 'Helikopter') heli = o
         const m = o as THREE.Mesh; if (!m.isMesh) return
+        if (o.name === 'Hastane') blds.ana = o
         if (o.name === 'Sehir' || o.name === 'Hastane') { const map = (m.material as THREE.MeshStandardMaterial).map!; map.anisotropy = 8; const b = new THREE.MeshBasicMaterial({ map }); m.material = b; baked.push({ m: b, g: o.name === 'Hastane' ? 1.5 : 1.22 }) }
         else if (o.name.startsWith('Bulut')) { const c = (m.material as THREE.Material).clone(); c.transparent = true; m.material = c; clouds.push({ o, m: c }) }
         else if (o.name === 'Durum') m.material = ring = new THREE.MeshBasicMaterial({ color: '#fff' })
@@ -53,13 +67,13 @@ export default function Backdrop({ page, onReady }: { page: string; onReady: (p:
     function frame(dt: number) {
       const s = getState(), h = s.snap?.hospitals[s.hosp], hr = s.snap ? new Date(s.snap.t).getHours() + new Date(s.snap.t).getMinutes() / 60 : 12, v = h?.occ ?? .5
       const g = pose[pg.current] ?? pose.harita, k = still ? 1 : 1 - Math.exp(-dt * 1.7); if (g) { P.lerp(g.p, k); T.lerp(g.t, k) }
-      const sh = SHIFT[pg.current] ?? [0, 0], W = el.clientWidth, H = el.clientHeight; sx += ((W < 1080 ? 0 : sh[0]) - sx) * k; sy += ((W < 1080 ? .12 : sh[1]) - sy) * k; cam.setViewOffset(W, H, sx * W, sy * H, W, H)
+      const sh = SHIFT[pg.current] ?? [0, 0], W = el.clientWidth, H = el.clientHeight; sx += ((W < 1080 ? 0 : sh[0]) - sx) * k; sy += ((W < 1080 ? .12 : sh[1]) - (shown.includes('sehir') ? .075 : 0) - sy) * k; cam.setViewOffset(W, H, sx * W, sy * H, W, H)
       mx += (mouse.x - mx) * Math.min(1, dt * 2); my += (mouse.y - my) * Math.min(1, dt * 2)
       const a = performance.now() / 1000, y = Math.min(1, scrollY / 1400); off.set(P.x - T.x, 0, P.z - T.z).normalize()
       cam.position.set(P.x - off.z * (mx * 5 + (still ? 0 : Math.sin(a * .11) * 2.4)), P.y - my * 2.5 + y * 9, P.z + off.x * (mx * 5 + (still ? 0 : Math.sin(a * .11) * 2.4))); look.copy(T); look.y -= y * 3; cam.lookAt(look)
       const ph = hr >= 7.5 && hr < 16 ? 'day' : (hr >= 16 && hr < 18) || (hr >= 6 && hr < 7.5) ? 'dusk' : 'night', kk = still ? 1 : Math.min(1, dt * .8)
       sky.lerp(SKY[ph], kk); (sc.fog as THREE.Fog).color.copy(sky); tint.lerp(TINT[ph], kk); baked.forEach(b => b.m.color.copy(tint).multiplyScalar(b.g)); clouds.forEach(c => { c.m.opacity = Math.max(0, Math.min(.95, (c.o.position.distanceTo(cam.position) - 34) / 14)); c.o.visible = c.m.opacity > 0 }); hemi.intensity += ((ph === 'night' ? .8 : 2.1) - hemi.intensity) * kk; sun.intensity += ((ph === 'night' ? .25 : ph === 'dusk' ? 1.4 : 2.4) - sun.intensity) * kk
-      want.set(level(v).color); ring?.color.lerp(want, kk * 2 > 1 ? 1 : kk * 2)
+      building(dt); want.set(level(v).color); ring?.color.lerp(want, kk * 2 > 1 ? 1 : kk * 2)
       if (pulse) { pulse.uniforms.t.value = (pulse.uniforms.t.value + dt * (.16 + v * .34)) % 1000; pulse.uniforms.c.value.set('#ffffff') }
       beacons.forEach((b, i) => (b.visible = still || Math.sin(a * 14 + i * 2) > -.1))
       mixer?.update(dt * (.7 + v * .5))

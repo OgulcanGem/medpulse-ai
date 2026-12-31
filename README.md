@@ -8,12 +8,15 @@
 
 | Ekran | Vatandaş | Yönetim |
 |---|---|---|
-| Şehir haritası ve hastane karşılaştırma | ✓ | ✓ |
+| Türkiye haritası, şehir ve hastane karşılaştırma (16 şehir, 27 hastane) | ✓ | ✓ |
 | Dijital ikiz (3B ve 2B kat planı) | ✓ | ✓ |
 | Acil servis doluluğu | ✓ | ✓, yatak ve personelle |
 | Yoğunluk tahmini (30 dk, 1, 2 ve 3 saat) | ✓ | ✓ |
+| Saat saat tahmin (sonraki 24 saat, bölüm bölüm) | ✓ | ✓ |
+| Sağlık asistanı | ✓ | ✓ |
 | Hasta akışı ve 15 dakikalık erken uyarı | | ✓ |
 | Kapasite simülasyonu ve "100 yeni hasta ekle" | | ✓ |
+| Hastane ekleme ve kaldırma (81 il, üç bina tipi) | | ✓ |
 | Operasyonel uyarılar | | ✓ |
 
 Sistem tedaviyi erteleme önerisi üretmez. Ölçülen konumlarla tahmin edilen konumlar dijital ikizde ayrı gösterilir.
@@ -42,6 +45,18 @@ MEDPULSE_ORIGINS=https://site-adresiniz.com uvicorn app.main:app --host 0.0.0.0
 ```
 
 Site HTTPS üzerinden açılıyorsa sunucu da HTTPS olmalıdır.
+
+## Hastane ekleme
+
+Yönetim görünümünde **Hastaneler** sayfasından bina tipi, il, konum, kapasite ve bölümler seçilir. Yeni hastane harita, dijital ikiz, tahmin ve asistanda hemen görünür. Tarayıcı biçiminde o tarayıcıda, sunucu biçiminde veritabanında saklanır. Hazır hastaneler `shared/config.json` dosyasındadır.
+
+Üç bina tipinin ayrı 3B modeli vardır: üniversite hastanesi (4 kat), şehir hastanesi (3 kat, avlulu), ilçe devlet hastanesi (2 kat). Aynı tipteki hastaneler aynı modeli kullanır; modeller gerçek binaların kopyası değildir.
+
+## Sağlık asistanı
+
+Asistan varsayılan olarak tarayıcıda çalışan kurallı bir asistandır: canlı yoğunluğu ve saatlik tahmini okur, şikâyete göre bölüm söyler, kısa genel sağlık bilgisi verir. Tanı koymaz, ilaç önermez. Acil belirtide önce 112'ye yönlendirir.
+
+Sunucu biçiminde `ANTHROPIC_API_KEY` ortam değişkeni verilirse genel sorular Claude'a (`claude-opus-5-6`) iletilir. Acil belirti denetimi ve yoğunluk yanıtları yine sitede hazırlanır. Bu model için Anthropic hesabında 30 günlük veri saklama gerekir, kullanım ücretlidir. Adres başına saatlik soru sınırı `MEDPULSE_AI_HOURLY` ile değişir (varsayılan 30).
 
 ## Çalıştırma
 
@@ -73,11 +88,11 @@ Yalnızca arayüzü geliştirmek için `cd frontend && npm install && npm run de
 | `shared/` | Hastane ve bölüm ayarları, eğitilmiş modeller |
 | `blender/` | 3B şehir ve hastane sahneleri ile onları üreten betikler |
 
-3B modelleri yeniden üretmek için Blender'ın Python modülünü (`pip install bpy`) kurup `python blender/city_background.py` ve `python blender/hospital_twin.py` komutlarını çalıştırın. Hızlı deneme için `--hizli` ekleyin.
+3B modelleri yeniden üretmek için Blender'ın Python modülünü (`pip install bpy`) kurup `python blender/city_background.py` ve `python blender/hospital_twin.py [universite|sehir|ilce]` ve `python blender/buildings.py [sehir|ilce]` komutlarını çalıştırın. Hızlı deneme için `--hizli` ekleyin.
 
 ## Tahmin modeli
 
-XGBoost, 343.680 satırlık sentetik geçmişle eğitildi. Eğitimde kullanılmayan bölümdeki ortalama mutlak hata:
+Saat saat tahmin, hastanenin o anki durumunu simülasyonda 24 saat ileri çalıştırarak hesaplanır. Acil servisin ilk üç saatinde XGBoost tahminiyle birleştirilir. XGBoost, Elazığ'daki beş hastaneye göre üretilmiş 343.680 satırlık sentetik geçmişle eğitildi. Eğitimde kullanılmayan bölümdeki ortalama mutlak hata:
 
 | Süre | Model | "Şimdiki gibi kalır" varsayımı |
 |---|---|---|
@@ -90,4 +105,4 @@ Bu sonuçlar gerçek hastane başarımını kanıtlamaz. Bunun için kurum iş b
 
 ## Kaynaklar
 
-Sokaklar: © OpenStreetMap katkıcıları (ODbL). Göl, nehir ve şehirlerarası yollar: Natural Earth. Kovancılar Devlet Hastanesi işareti ilçe merkezini gösterir.
+Hastane konumları, Elazığ sokakları ve yakın plan harita karoları: © OpenStreetMap katkıcıları (ODbL). İl sınırları, göl, nehir ve yollar: Natural Earth. Kovancılar Devlet Hastanesi işareti ilçe merkezini gösterir.

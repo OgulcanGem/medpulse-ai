@@ -258,10 +258,990 @@
  ],
  "hospitals": [
   {
+   "id": "bilkent",
+   "name": "Ankara Bilkent Şehir Hastanesi",
+   "short": "Bilkent Şehir",
+   "city": "Ankara",
+   "district": "Çankaya",
+   "type": "Şehir hastanesi",
+   "lat": 39.90098,
+   "lon": 32.75704,
+   "plan": "sehir",
+   "active": 1949,
+   "occ": 0.86,
+   "depts": {
+    "acil": {
+     "waiting": 124,
+     "inService": 52,
+     "occ": 0.941
+    },
+    "radyoloji": {
+     "waiting": 22,
+     "inService": 9,
+     "occ": 0.508
+    },
+    "kayit": {
+     "waiting": 31,
+     "inService": 10,
+     "occ": 0.556
+    },
+    "eczane": {
+     "waiting": 14,
+     "inService": 5,
+     "occ": 0.349
+    },
+    "kan": {
+     "waiting": 36,
+     "inService": 10,
+     "occ": 0.632
+    },
+    "kardiyoloji": {
+     "waiting": 35,
+     "inService": 10,
+     "occ": 0.595
+    },
+    "ekg": {
+     "waiting": 13,
+     "inService": 5,
+     "occ": 0.517
+    },
+    "dahiliye": {
+     "waiting": 44,
+     "inService": 14,
+     "occ": 0.642
+    },
+    "cocuk": {
+     "waiting": 78,
+     "inService": 12,
+     "occ": 1.102
+    },
+    "goz": {
+     "waiting": 31,
+     "inService": 9,
+     "occ": 0.636
+    },
+    "noroloji": {
+     "waiting": 25,
+     "inService": 7,
+     "occ": 0.6
+    },
+    "ortopedi": {
+     "waiting": 48,
+     "inService": 9,
+     "occ": 0.987
+    },
+    "ameliyathane": {
+     "waiting": 8,
+     "inService": 19,
+     "occ": 0.879
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 116,
+     "occ": 0.895
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 1153,
+     "occ": 0.875
+    }
+   },
+   "ed": {
+    "doctors": 24,
+    "nurses": 52,
+    "triage": 18,
+    "red": 9,
+    "yellow": 49,
+    "green": 100,
+    "beds": 41,
+    "bedsTotal": 62,
+    "in1h": 78,
+    "out1h": 72
+   }
+  },
+  {
+   "id": "hacettepe",
+   "name": "Hacettepe Üniversitesi Hastaneleri",
+   "short": "Hacettepe",
+   "city": "Ankara",
+   "district": "Altındağ",
+   "type": "Üniversite hastanesi",
+   "lat": 39.93069,
+   "lon": 32.86241,
+   "plan": "universite",
+   "active": 1338,
+   "occ": 0.88,
+   "depts": {
+    "acil": {
+     "waiting": 92,
+     "inService": 38,
+     "occ": 0.918
+    },
+    "kayit": {
+     "waiting": 14,
+     "inService": 6,
+     "occ": 0.468
+    },
+    "radyoloji": {
+     "waiting": 25,
+     "inService": 6,
+     "occ": 0.776
+    },
+    "eczane": {
+     "waiting": 4,
+     "inService": 3,
+     "occ": 0.176
+    },
+    "kardiyoloji": {
+     "waiting": 46,
+     "inService": 7,
+     "occ": 0.887
+    },
+    "ekg": {
+     "waiting": 13,
+     "inService": 3,
+     "occ": 0.683
+    },
+    "dahiliye": {
+     "waiting": 27,
+     "inService": 9,
+     "occ": 0.652
+    },
+    "kan": {
+     "waiting": 11,
+     "inService": 7,
+     "occ": 0.301
+    },
+    "ortopedi": {
+     "waiting": 12,
+     "inService": 4,
+     "occ": 0.459
+    },
+    "goz": {
+     "waiting": 18,
+     "inService": 4,
+     "occ": 0.543
+    },
+    "cocuk": {
+     "waiting": 24,
+     "inService": 7,
+     "occ": 0.623
+    },
+    "noroloji": {
+     "waiting": 18,
+     "inService": 4,
+     "occ": 0.611
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 874,
+     "occ": 0.892
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 49,
+     "occ": 0.842
+    },
+    "ameliyathane": {
+     "waiting": 3,
+     "inService": 10,
+     "occ": 0.666
+    }
+   },
+   "ed": {
+    "doctors": 13,
+    "nurses": 27,
+    "triage": 13,
+    "red": 7,
+    "yellow": 36,
+    "green": 74,
+    "beds": 30,
+    "bedsTotal": 33,
+    "in1h": 50,
+    "out1h": 33
+   }
+  },
+  {
+   "id": "etlik",
+   "name": "Etlik Şehir Hastanesi",
+   "short": "Etlik Şehir",
+   "city": "Ankara",
+   "district": "Yenimahalle",
+   "type": "Şehir hastanesi",
+   "lat": 39.96153,
+   "lon": 32.82914,
+   "plan": "sehir",
+   "active": 1645,
+   "occ": 0.79,
+   "depts": {
+    "acil": {
+     "waiting": 104,
+     "inService": 47,
+     "occ": 0.865
+    },
+    "radyoloji": {
+     "waiting": 21,
+     "inService": 8,
+     "occ": 0.516
+    },
+    "kayit": {
+     "waiting": 24,
+     "inService": 9,
+     "occ": 0.477
+    },
+    "eczane": {
+     "waiting": 11,
+     "inService": 5,
+     "occ": 0.301
+    },
+    "kan": {
+     "waiting": 37,
+     "inService": 9,
+     "occ": 0.672
+    },
+    "kardiyoloji": {
+     "waiting": 44,
+     "inService": 9,
+     "occ": 0.762
+    },
+    "ekg": {
+     "waiting": 11,
+     "inService": 5,
+     "occ": 0.478
+    },
+    "dahiliye": {
+     "waiting": 37,
+     "inService": 13,
+     "occ": 0.592
+    },
+    "cocuk": {
+     "waiting": 49,
+     "inService": 11,
+     "occ": 0.793
+    },
+    "goz": {
+     "waiting": 26,
+     "inService": 8,
+     "occ": 0.579
+    },
+    "noroloji": {
+     "waiting": 21,
+     "inService": 6,
+     "occ": 0.554
+    },
+    "ortopedi": {
+     "waiting": 34,
+     "inService": 8,
+     "occ": 0.785
+    },
+    "ameliyathane": {
+     "waiting": 6,
+     "inService": 17,
+     "occ": 0.781
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 98,
+     "occ": 0.822
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 967,
+     "occ": 0.804
+    }
+   },
+   "ed": {
+    "doctors": 22,
+    "nurses": 47,
+    "triage": 15,
+    "red": 8,
+    "yellow": 42,
+    "green": 86,
+    "beds": 35,
+    "bedsTotal": 57,
+    "in1h": 66,
+    "out1h": 61
+   }
+  },
+  {
+   "id": "polatli",
+   "name": "Polatlı Duatepe Devlet Hastanesi",
+   "short": "Polatlı",
+   "city": "Ankara",
+   "district": "Polatlı",
+   "type": "İlçe devlet hastanesi",
+   "lat": 39.58864,
+   "lon": 32.16718,
+   "plan": "ilce",
+   "active": 212,
+   "occ": 0.52,
+   "depts": {
+    "acil": {
+     "waiting": 9,
+     "inService": 6,
+     "occ": 0.575
+    },
+    "dahiliye": {
+     "waiting": 7,
+     "inService": 2,
+     "occ": 0.561
+    },
+    "ortopedi": {
+     "waiting": 4,
+     "inService": 2,
+     "occ": 0.411
+    },
+    "cocuk": {
+     "waiting": 7,
+     "inService": 2,
+     "occ": 0.585
+    },
+    "goz": {
+     "waiting": 3,
+     "inService": 1,
+     "occ": 0.342
+    },
+    "radyoloji": {
+     "waiting": 3,
+     "inService": 2,
+     "occ": 0.424
+    },
+    "kan": {
+     "waiting": 3,
+     "inService": 2,
+     "occ": 0.356
+    },
+    "eczane": {
+     "waiting": 2,
+     "inService": 2,
+     "occ": 0.246
+    },
+    "kayit": {
+     "waiting": 3,
+     "inService": 2,
+     "occ": 0.301
+    },
+    "ameliyathane": {
+     "waiting": 0,
+     "inService": 2,
+     "occ": 0.547
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 148,
+     "occ": 0.538
+    }
+   },
+   "ed": {
+    "doctors": 2,
+    "nurses": 5,
+    "triage": 2,
+    "red": 1,
+    "yellow": 4,
+    "green": 8,
+    "beds": 4,
+    "bedsTotal": 6,
+    "in1h": 9,
+    "out1h": 9
+   }
+  },
+  {
+   "id": "camsakura",
+   "name": "Başakşehir Çam ve Sakura Şehir Hastanesi",
+   "short": "Çam ve Sakura",
+   "city": "İstanbul",
+   "district": "Başakşehir",
+   "type": "Şehir hastanesi",
+   "lat": 41.10502,
+   "lon": 28.77642,
+   "plan": "sehir",
+   "active": 1928,
+   "occ": 0.9,
+   "depts": {
+    "acil": {
+     "waiting": 125,
+     "inService": 50,
+     "occ": 0.985
+    },
+    "radyoloji": {
+     "waiting": 23,
+     "inService": 8,
+     "occ": 0.546
+    },
+    "kayit": {
+     "waiting": 29,
+     "inService": 10,
+     "occ": 0.553
+    },
+    "eczane": {
+     "waiting": 14,
+     "inService": 5,
+     "occ": 0.365
+    },
+    "kan": {
+     "waiting": 29,
+     "inService": 10,
+     "occ": 0.561
+    },
+    "kardiyoloji": {
+     "waiting": 36,
+     "inService": 10,
+     "occ": 0.637
+    },
+    "ekg": {
+     "waiting": 9,
+     "inService": 5,
+     "occ": 0.421
+    },
+    "dahiliye": {
+     "waiting": 53,
+     "inService": 13,
+     "occ": 0.777
+    },
+    "cocuk": {
+     "waiting": 64,
+     "inService": 12,
+     "occ": 0.974
+    },
+    "goz": {
+     "waiting": 49,
+     "inService": 8,
+     "occ": 0.968
+    },
+    "noroloji": {
+     "waiting": 19,
+     "inService": 7,
+     "occ": 0.51
+    },
+    "ortopedi": {
+     "waiting": 38,
+     "inService": 8,
+     "occ": 0.851
+    },
+    "ameliyathane": {
+     "waiting": 5,
+     "inService": 18,
+     "occ": 0.816
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 116,
+     "occ": 0.936
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 1155,
+     "occ": 0.916
+    }
+   },
+   "ed": {
+    "doctors": 23,
+    "nurses": 50,
+    "triage": 18,
+    "red": 9,
+    "yellow": 49,
+    "green": 99,
+    "beds": 41,
+    "bedsTotal": 59,
+    "in1h": 78,
+    "out1h": 72
+   }
+  },
+  {
+   "id": "capa",
+   "name": "İstanbul Tıp Fakültesi Hastanesi",
+   "short": "Çapa",
+   "city": "İstanbul",
+   "district": "Fatih",
+   "type": "Üniversite hastanesi",
+   "lat": 41.01696,
+   "lon": 28.93387,
+   "plan": "universite",
+   "active": 1364,
+   "occ": 0.93,
+   "depts": {
+    "acil": {
+     "waiting": 94,
+     "inService": 37,
+     "occ": 0.97
+    },
+    "kayit": {
+     "waiting": 15,
+     "inService": 5,
+     "occ": 0.523
+    },
+    "radyoloji": {
+     "waiting": 22,
+     "inService": 5,
+     "occ": 0.714
+    },
+    "eczane": {
+     "waiting": 5,
+     "inService": 3,
+     "occ": 0.212
+    },
+    "kardiyoloji": {
+     "waiting": 51,
+     "inService": 6,
+     "occ": 1.008
+    },
+    "ekg": {
+     "waiting": 8,
+     "inService": 3,
+     "occ": 0.496
+    },
+    "dahiliye": {
+     "waiting": 36,
+     "inService": 9,
+     "occ": 0.862
+    },
+    "kan": {
+     "waiting": 9,
+     "inService": 6,
+     "occ": 0.283
+    },
+    "ortopedi": {
+     "waiting": 15,
+     "inService": 4,
+     "occ": 0.576
+    },
+    "goz": {
+     "waiting": 15,
+     "inService": 4,
+     "occ": 0.495
+    },
+    "cocuk": {
+     "waiting": 23,
+     "inService": 6,
+     "occ": 0.616
+    },
+    "noroloji": {
+     "waiting": 22,
+     "inService": 4,
+     "occ": 0.763
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 893,
+     "occ": 0.943
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 50,
+     "occ": 0.89
+    },
+    "ameliyathane": {
+     "waiting": 4,
+     "inService": 10,
+     "occ": 0.758
+    }
+   },
+   "ed": {
+    "doctors": 13,
+    "nurses": 26,
+    "triage": 13,
+    "red": 7,
+    "yellow": 37,
+    "green": 74,
+    "beds": 31,
+    "bedsTotal": 32,
+    "in1h": 51,
+    "out1h": 34
+   }
+  },
+  {
+   "id": "goztepe",
+   "name": "Göztepe Prof. Dr. Süleyman Yalçın Şehir Hastanesi",
+   "short": "Göztepe Şehir",
+   "city": "İstanbul",
+   "district": "Kadıköy",
+   "type": "Şehir hastanesi",
+   "lat": 40.98449,
+   "lon": 29.0557,
+   "plan": "sehir",
+   "active": 1092,
+   "occ": 0.84,
+   "depts": {
+    "acil": {
+     "waiting": 69,
+     "inService": 29,
+     "occ": 0.919
+    },
+    "radyoloji": {
+     "waiting": 15,
+     "inService": 5,
+     "occ": 0.568
+    },
+    "kayit": {
+     "waiting": 17,
+     "inService": 6,
+     "occ": 0.548
+    },
+    "eczane": {
+     "waiting": 10,
+     "inService": 3,
+     "occ": 0.402
+    },
+    "kan": {
+     "waiting": 19,
+     "inService": 6,
+     "occ": 0.59
+    },
+    "kardiyoloji": {
+     "waiting": 31,
+     "inService": 6,
+     "occ": 0.84
+    },
+    "ekg": {
+     "waiting": 6,
+     "inService": 3,
+     "occ": 0.429
+    },
+    "dahiliye": {
+     "waiting": 28,
+     "inService": 8,
+     "occ": 0.692
+    },
+    "cocuk": {
+     "waiting": 40,
+     "inService": 7,
+     "occ": 1.015
+    },
+    "goz": {
+     "waiting": 20,
+     "inService": 5,
+     "occ": 0.704
+    },
+    "noroloji": {
+     "waiting": 13,
+     "inService": 4,
+     "occ": 0.568
+    },
+    "ortopedi": {
+     "waiting": 22,
+     "inService": 5,
+     "occ": 0.825
+    },
+    "ameliyathane": {
+     "waiting": 3,
+     "inService": 11,
+     "occ": 0.795
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 64,
+     "occ": 0.874
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 637,
+     "occ": 0.855
+    }
+   },
+   "ed": {
+    "doctors": 14,
+    "nurses": 29,
+    "triage": 10,
+    "red": 5,
+    "yellow": 27,
+    "green": 56,
+    "beds": 22,
+    "bedsTotal": 35,
+    "in1h": 43,
+    "out1h": 40
+   }
+  },
+  {
+   "id": "sile",
+   "name": "Şile Devlet Hastanesi",
+   "short": "Şile",
+   "city": "İstanbul",
+   "district": "Şile",
+   "type": "İlçe devlet hastanesi",
+   "lat": 41.1622,
+   "lon": 29.57246,
+   "plan": "ilce",
+   "active": 122,
+   "occ": 0.41,
+   "depts": {
+    "acil": {
+     "waiting": 5,
+     "inService": 4,
+     "occ": 0.453
+    },
+    "dahiliye": {
+     "waiting": 5,
+     "inService": 2,
+     "occ": 0.516
+    },
+    "ortopedi": {
+     "waiting": 2,
+     "inService": 1,
+     "occ": 0.324
+    },
+    "cocuk": {
+     "waiting": 3,
+     "inService": 2,
+     "occ": 0.342
+    },
+    "goz": {
+     "waiting": 2,
+     "inService": 1,
+     "occ": 0.27
+    },
+    "radyoloji": {
+     "waiting": 2,
+     "inService": 1,
+     "occ": 0.334
+    },
+    "kan": {
+     "waiting": 1,
+     "inService": 2,
+     "occ": 0.21
+    },
+    "eczane": {
+     "waiting": 1,
+     "inService": 1,
+     "occ": 0.194
+    },
+    "kayit": {
+     "waiting": 2,
+     "inService": 1,
+     "occ": 0.237
+    },
+    "ameliyathane": {
+     "waiting": 0,
+     "inService": 1,
+     "occ": 0.432
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 83,
+     "occ": 0.424
+    }
+   },
+   "ed": {
+    "doctors": 2,
+    "nurses": 4,
+    "triage": 1,
+    "red": 0,
+    "yellow": 3,
+    "green": 5,
+    "beds": 2,
+    "bedsTotal": 4,
+    "in1h": 5,
+    "out1h": 5
+   }
+  },
+  {
+   "id": "ege",
+   "name": "Ege Üniversitesi Hastanesi",
+   "short": "Ege Üniversitesi",
+   "city": "İzmir",
+   "district": "Bornova",
+   "type": "Üniversite hastanesi",
+   "lat": 38.4556,
+   "lon": 27.21042,
+   "plan": "universite",
+   "active": 1178,
+   "occ": 0.83,
+   "depts": {
+    "acil": {
+     "waiting": 81,
+     "inService": 35,
+     "occ": 0.866
+    },
+    "kayit": {
+     "waiting": 9,
+     "inService": 5,
+     "occ": 0.37
+    },
+    "radyoloji": {
+     "waiting": 19,
+     "inService": 5,
+     "occ": 0.64
+    },
+    "eczane": {
+     "waiting": 5,
+     "inService": 3,
+     "occ": 0.189
+    },
+    "kardiyoloji": {
+     "waiting": 46,
+     "inService": 6,
+     "occ": 0.949
+    },
+    "ekg": {
+     "waiting": 9,
+     "inService": 3,
+     "occ": 0.571
+    },
+    "dahiliye": {
+     "waiting": 28,
+     "inService": 8,
+     "occ": 0.709
+    },
+    "kan": {
+     "waiting": 9,
+     "inService": 6,
+     "occ": 0.291
+    },
+    "ortopedi": {
+     "waiting": 9,
+     "inService": 4,
+     "occ": 0.396
+    },
+    "goz": {
+     "waiting": 10,
+     "inService": 4,
+     "occ": 0.364
+    },
+    "cocuk": {
+     "waiting": 21,
+     "inService": 6,
+     "occ": 0.568
+    },
+    "noroloji": {
+     "waiting": 17,
+     "inService": 4,
+     "occ": 0.608
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 769,
+     "occ": 0.842
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 43,
+     "occ": 0.794
+    },
+    "ameliyathane": {
+     "waiting": 5,
+     "inService": 9,
+     "occ": 0.729
+    }
+   },
+   "ed": {
+    "doctors": 12,
+    "nurses": 25,
+    "triage": 12,
+    "red": 6,
+    "yellow": 32,
+    "green": 66,
+    "beds": 27,
+    "bedsTotal": 31,
+    "in1h": 44,
+    "out1h": 29
+   }
+  },
+  {
+   "id": "izmirsehir",
+   "name": "İzmir Şehir Hastanesi",
+   "short": "İzmir Şehir",
+   "city": "İzmir",
+   "district": "Bayraklı",
+   "type": "Şehir hastanesi",
+   "lat": 38.48483,
+   "lon": 27.17804,
+   "plan": "sehir",
+   "active": 1281,
+   "occ": 0.76,
+   "depts": {
+    "acil": {
+     "waiting": 81,
+     "inService": 38,
+     "occ": 0.832
+    },
+    "radyoloji": {
+     "waiting": 22,
+     "inService": 6,
+     "occ": 0.608
+    },
+    "kayit": {
+     "waiting": 18,
+     "inService": 8,
+     "occ": 0.449
+    },
+    "eczane": {
+     "waiting": 9,
+     "inService": 4,
+     "occ": 0.308
+    },
+    "kan": {
+     "waiting": 18,
+     "inService": 8,
+     "occ": 0.463
+    },
+    "kardiyoloji": {
+     "waiting": 26,
+     "inService": 8,
+     "occ": 0.591
+    },
+    "ekg": {
+     "waiting": 9,
+     "inService": 4,
+     "occ": 0.467
+    },
+    "dahiliye": {
+     "waiting": 27,
+     "inService": 10,
+     "occ": 0.539
+    },
+    "cocuk": {
+     "waiting": 48,
+     "inService": 9,
+     "occ": 0.913
+    },
+    "goz": {
+     "waiting": 24,
+     "inService": 6,
+     "occ": 0.645
+    },
+    "noroloji": {
+     "waiting": 16,
+     "inService": 5,
+     "occ": 0.514
+    },
+    "ortopedi": {
+     "waiting": 24,
+     "inService": 6,
+     "occ": 0.696
+    },
+    "ameliyathane": {
+     "waiting": 4,
+     "inService": 14,
+     "occ": 0.719
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 76,
+     "occ": 0.791
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 753,
+     "occ": 0.773
+    }
+   },
+   "ed": {
+    "doctors": 18,
+    "nurses": 38,
+    "triage": 12,
+    "red": 6,
+    "yellow": 33,
+    "green": 68,
+    "beds": 27,
+    "bedsTotal": 46,
+    "in1h": 51,
+    "out1h": 47
+   }
+  },
+  {
    "id": "firat",
    "name": "Fırat Üniversitesi Hastanesi",
    "short": "Fırat Üniversitesi",
-   "district": "Elazığ Merkez",
+   "district": "Merkez",
    "type": "Üniversite hastanesi",
    "lat": 38.6819,
    "lon": 39.20529,
@@ -355,13 +1335,15 @@
     "bedsTotal": 30,
     "in1h": 47,
     "out1h": 31
-   }
+   },
+   "plan": "universite",
+   "city": "Elazığ"
   },
   {
    "id": "fethisekin",
    "name": "Fethi Sekin Şehir Hastanesi",
    "short": "Fethi Sekin",
-   "district": "Elazığ Merkez",
+   "district": "Merkez",
    "type": "Şehir hastanesi",
    "lat": 38.68879,
    "lon": 39.26979,
@@ -455,7 +1437,9 @@
     "bedsTotal": 36,
     "in1h": 39,
     "out1h": 36
-   }
+   },
+   "plan": "sehir",
+   "city": "Elazığ"
   },
   {
    "id": "kovancilar",
@@ -535,7 +1519,9 @@
     "bedsTotal": 8,
     "in1h": 9,
     "out1h": 9
-   }
+   },
+   "plan": "ilce",
+   "city": "Elazığ"
   },
   {
    "id": "palu",
@@ -610,7 +1596,9 @@
     "bedsTotal": 6,
     "in1h": 6,
     "out1h": 6
-   }
+   },
+   "plan": "ilce",
+   "city": "Elazığ"
   },
   {
    "id": "karakocan",
@@ -695,6 +1683,1232 @@
     "bedsTotal": 10,
     "in1h": 12,
     "out1h": 11
+   },
+   "plan": "ilce",
+   "city": "Elazığ"
+  },
+  {
+   "id": "bursa",
+   "name": "Bursa Şehir Hastanesi",
+   "short": "Bursa Şehir",
+   "city": "Bursa",
+   "district": "Nilüfer",
+   "type": "Şehir hastanesi",
+   "lat": 40.26852,
+   "lon": 28.90771,
+   "plan": "sehir",
+   "active": 1021,
+   "occ": 0.78,
+   "depts": {
+    "acil": {
+     "waiting": 64,
+     "inService": 29,
+     "occ": 0.854
+    },
+    "radyoloji": {
+     "waiting": 17,
+     "inService": 5,
+     "occ": 0.638
+    },
+    "kayit": {
+     "waiting": 11,
+     "inService": 6,
+     "occ": 0.396
+    },
+    "eczane": {
+     "waiting": 8,
+     "inService": 3,
+     "occ": 0.348
+    },
+    "kan": {
+     "waiting": 21,
+     "inService": 6,
+     "occ": 0.643
+    },
+    "kardiyoloji": {
+     "waiting": 20,
+     "inService": 6,
+     "occ": 0.583
+    },
+    "ekg": {
+     "waiting": 7,
+     "inService": 3,
+     "occ": 0.492
+    },
+    "dahiliye": {
+     "waiting": 30,
+     "inService": 8,
+     "occ": 0.719
+    },
+    "cocuk": {
+     "waiting": 27,
+     "inService": 7,
+     "occ": 0.717
+    },
+    "goz": {
+     "waiting": 25,
+     "inService": 5,
+     "occ": 0.815
+    },
+    "noroloji": {
+     "waiting": 14,
+     "inService": 4,
+     "occ": 0.593
+    },
+    "ortopedi": {
+     "waiting": 26,
+     "inService": 5,
+     "occ": 0.915
+    },
+    "ameliyathane": {
+     "waiting": 2,
+     "inService": 11,
+     "occ": 0.685
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 60,
+     "occ": 0.812
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 591,
+     "occ": 0.794
+    }
+   },
+   "ed": {
+    "doctors": 14,
+    "nurses": 29,
+    "triage": 9,
+    "red": 5,
+    "yellow": 26,
+    "green": 53,
+    "beds": 22,
+    "bedsTotal": 35,
+    "in1h": 40,
+    "out1h": 37
+   }
+  },
+  {
+   "id": "eskisehir",
+   "name": "Eskişehir Şehir Hastanesi",
+   "short": "Eskişehir Şehir",
+   "city": "Eskişehir",
+   "district": "Odunpazarı",
+   "type": "Şehir hastanesi",
+   "lat": 39.74824,
+   "lon": 30.5956,
+   "plan": "sehir",
+   "active": 633,
+   "occ": 0.61,
+   "depts": {
+    "acil": {
+     "waiting": 38,
+     "inService": 23,
+     "occ": 0.668
+    },
+    "radyoloji": {
+     "waiting": 11,
+     "inService": 4,
+     "occ": 0.523
+    },
+    "kayit": {
+     "waiting": 9,
+     "inService": 5,
+     "occ": 0.373
+    },
+    "eczane": {
+     "waiting": 4,
+     "inService": 2,
+     "occ": 0.247
+    },
+    "kan": {
+     "waiting": 14,
+     "inService": 5,
+     "occ": 0.509
+    },
+    "kardiyoloji": {
+     "waiting": 16,
+     "inService": 5,
+     "occ": 0.571
+    },
+    "ekg": {
+     "waiting": 5,
+     "inService": 2,
+     "occ": 0.404
+    },
+    "dahiliye": {
+     "waiting": 11,
+     "inService": 6,
+     "occ": 0.407
+    },
+    "cocuk": {
+     "waiting": 21,
+     "inService": 5,
+     "occ": 0.697
+    },
+    "goz": {
+     "waiting": 12,
+     "inService": 4,
+     "occ": 0.552
+    },
+    "noroloji": {
+     "waiting": 8,
+     "inService": 3,
+     "occ": 0.453
+    },
+    "ortopedi": {
+     "waiting": 14,
+     "inService": 4,
+     "occ": 0.649
+    },
+    "ameliyathane": {
+     "waiting": 2,
+     "inService": 8,
+     "occ": 0.577
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 36,
+     "occ": 0.635
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 356,
+     "occ": 0.621
+    }
+   },
+   "ed": {
+    "doctors": 11,
+    "nurses": 23,
+    "triage": 6,
+    "red": 3,
+    "yellow": 17,
+    "green": 35,
+    "beds": 14,
+    "bedsTotal": 27,
+    "in1h": 24,
+    "out1h": 22
+   }
+  },
+  {
+   "id": "akdeniz",
+   "name": "Akdeniz Üniversitesi Hastanesi",
+   "short": "Akdeniz Üniversitesi",
+   "city": "Antalya",
+   "district": "Konyaaltı",
+   "type": "Üniversite hastanesi",
+   "lat": 36.89749,
+   "lon": 30.66262,
+   "plan": "universite",
+   "active": 983,
+   "occ": 0.81,
+   "depts": {
+    "acil": {
+     "waiting": 67,
+     "inService": 30,
+     "occ": 0.845
+    },
+    "kayit": {
+     "waiting": 11,
+     "inService": 4,
+     "occ": 0.447
+    },
+    "radyoloji": {
+     "waiting": 17,
+     "inService": 4,
+     "occ": 0.662
+    },
+    "eczane": {
+     "waiting": 4,
+     "inService": 3,
+     "occ": 0.185
+    },
+    "kardiyoloji": {
+     "waiting": 32,
+     "inService": 5,
+     "occ": 0.78
+    },
+    "ekg": {
+     "waiting": 8,
+     "inService": 3,
+     "occ": 0.562
+    },
+    "dahiliye": {
+     "waiting": 22,
+     "inService": 7,
+     "occ": 0.657
+    },
+    "kan": {
+     "waiting": 6,
+     "inService": 5,
+     "occ": 0.247
+    },
+    "ortopedi": {
+     "waiting": 12,
+     "inService": 4,
+     "occ": 0.543
+    },
+    "goz": {
+     "waiting": 11,
+     "inService": 4,
+     "occ": 0.431
+    },
+    "cocuk": {
+     "waiting": 14,
+     "inService": 5,
+     "occ": 0.479
+    },
+    "noroloji": {
+     "waiting": 10,
+     "inService": 4,
+     "occ": 0.442
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 644,
+     "occ": 0.821
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 36,
+     "occ": 0.775
+    },
+    "ameliyathane": {
+     "waiting": 3,
+     "inService": 8,
+     "occ": 0.66
+    }
+   },
+   "ed": {
+    "doctors": 11,
+    "nurses": 21,
+    "triage": 10,
+    "red": 5,
+    "yellow": 27,
+    "green": 55,
+    "beds": 22,
+    "bedsTotal": 27,
+    "in1h": 37,
+    "out1h": 24
+   }
+  },
+  {
+   "id": "konya",
+   "name": "Konya Şehir Hastanesi",
+   "short": "Konya Şehir",
+   "city": "Konya",
+   "district": "Karatay",
+   "type": "Şehir hastanesi",
+   "lat": 37.85871,
+   "lon": 32.55009,
+   "plan": "sehir",
+   "active": 842,
+   "occ": 0.69,
+   "depts": {
+    "acil": {
+     "waiting": 52,
+     "inService": 27,
+     "occ": 0.755
+    },
+    "radyoloji": {
+     "waiting": 13,
+     "inService": 5,
+     "occ": 0.513
+    },
+    "kayit": {
+     "waiting": 9,
+     "inService": 5,
+     "occ": 0.343
+    },
+    "eczane": {
+     "waiting": 6,
+     "inService": 3,
+     "occ": 0.28
+    },
+    "kan": {
+     "waiting": 15,
+     "inService": 5,
+     "occ": 0.51
+    },
+    "kardiyoloji": {
+     "waiting": 19,
+     "inService": 5,
+     "occ": 0.591
+    },
+    "ekg": {
+     "waiting": 4,
+     "inService": 3,
+     "occ": 0.343
+    },
+    "dahiliye": {
+     "waiting": 26,
+     "inService": 7,
+     "occ": 0.67
+    },
+    "cocuk": {
+     "waiting": 28,
+     "inService": 6,
+     "occ": 0.773
+    },
+    "goz": {
+     "waiting": 21,
+     "inService": 5,
+     "occ": 0.738
+    },
+    "noroloji": {
+     "waiting": 8,
+     "inService": 4,
+     "occ": 0.4
+    },
+    "ortopedi": {
+     "waiting": 17,
+     "inService": 5,
+     "occ": 0.684
+    },
+    "ameliyathane": {
+     "waiting": 2,
+     "inService": 10,
+     "occ": 0.602
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 49,
+     "occ": 0.718
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 483,
+     "occ": 0.702
+    }
+   },
+   "ed": {
+    "doctors": 13,
+    "nurses": 27,
+    "triage": 8,
+    "red": 4,
+    "yellow": 22,
+    "green": 45,
+    "beds": 18,
+    "bedsTotal": 32,
+    "in1h": 33,
+    "out1h": 30
+   }
+  },
+  {
+   "id": "kayseri",
+   "name": "Kayseri Şehir Hastanesi",
+   "short": "Kayseri Şehir",
+   "city": "Kayseri",
+   "district": "Kocasinan",
+   "type": "Şehir hastanesi",
+   "lat": 38.76859,
+   "lon": 35.40904,
+   "plan": "sehir",
+   "active": 978,
+   "occ": 0.72,
+   "depts": {
+    "acil": {
+     "waiting": 61,
+     "inService": 30,
+     "occ": 0.788
+    },
+    "radyoloji": {
+     "waiting": 19,
+     "inService": 5,
+     "occ": 0.642
+    },
+    "kayit": {
+     "waiting": 14,
+     "inService": 6,
+     "occ": 0.43
+    },
+    "eczane": {
+     "waiting": 6,
+     "inService": 3,
+     "occ": 0.263
+    },
+    "kan": {
+     "waiting": 16,
+     "inService": 6,
+     "occ": 0.484
+    },
+    "kardiyoloji": {
+     "waiting": 30,
+     "inService": 6,
+     "occ": 0.771
+    },
+    "ekg": {
+     "waiting": 7,
+     "inService": 3,
+     "occ": 0.454
+    },
+    "dahiliye": {
+     "waiting": 24,
+     "inService": 8,
+     "occ": 0.576
+    },
+    "cocuk": {
+     "waiting": 23,
+     "inService": 7,
+     "occ": 0.599
+    },
+    "goz": {
+     "waiting": 17,
+     "inService": 5,
+     "occ": 0.574
+    },
+    "noroloji": {
+     "waiting": 12,
+     "inService": 4,
+     "occ": 0.486
+    },
+    "ortopedi": {
+     "waiting": 23,
+     "inService": 5,
+     "occ": 0.795
+    },
+    "ameliyathane": {
+     "waiting": 3,
+     "inService": 11,
+     "occ": 0.681
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 57,
+     "occ": 0.749
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 567,
+     "occ": 0.733
+    }
+   },
+   "ed": {
+    "doctors": 14,
+    "nurses": 30,
+    "triage": 9,
+    "red": 5,
+    "yellow": 25,
+    "green": 52,
+    "beds": 21,
+    "bedsTotal": 36,
+    "in1h": 38,
+    "out1h": 35
+   }
+  },
+  {
+   "id": "adana",
+   "name": "Adana Şehir Hastanesi",
+   "short": "Adana Şehir",
+   "city": "Adana",
+   "district": "Yüreğir",
+   "type": "Şehir hastanesi",
+   "lat": 37.02792,
+   "lon": 35.34999,
+   "plan": "sehir",
+   "active": 1245,
+   "occ": 0.82,
+   "depts": {
+    "acil": {
+     "waiting": 77,
+     "inService": 34,
+     "occ": 0.898
+    },
+    "radyoloji": {
+     "waiting": 23,
+     "inService": 6,
+     "occ": 0.707
+    },
+    "kayit": {
+     "waiting": 16,
+     "inService": 7,
+     "occ": 0.465
+    },
+    "eczane": {
+     "waiting": 9,
+     "inService": 3,
+     "occ": 0.332
+    },
+    "kan": {
+     "waiting": 21,
+     "inService": 7,
+     "occ": 0.576
+    },
+    "kardiyoloji": {
+     "waiting": 35,
+     "inService": 7,
+     "occ": 0.83
+    },
+    "ekg": {
+     "waiting": 8,
+     "inService": 3,
+     "occ": 0.512
+    },
+    "dahiliye": {
+     "waiting": 38,
+     "inService": 9,
+     "occ": 0.794
+    },
+    "cocuk": {
+     "waiting": 47,
+     "inService": 8,
+     "occ": 1.011
+    },
+    "goz": {
+     "waiting": 30,
+     "inService": 6,
+     "occ": 0.862
+    },
+    "noroloji": {
+     "waiting": 16,
+     "inService": 5,
+     "occ": 0.582
+    },
+    "ortopedi": {
+     "waiting": 20,
+     "inService": 6,
+     "occ": 0.672
+    },
+    "ameliyathane": {
+     "waiting": 3,
+     "inService": 12,
+     "occ": 0.727
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 72,
+     "occ": 0.853
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 717,
+     "occ": 0.834
+    }
+   },
+   "ed": {
+    "doctors": 16,
+    "nurses": 34,
+    "triage": 11,
+    "red": 6,
+    "yellow": 31,
+    "green": 63,
+    "beds": 26,
+    "bedsTotal": 41,
+    "in1h": 49,
+    "out1h": 45
+   }
+  },
+  {
+   "id": "gaziantep",
+   "name": "Gaziantep Şehir Hastanesi",
+   "short": "Gaziantep Şehir",
+   "city": "Gaziantep",
+   "district": "Şahinbey",
+   "type": "Şehir hastanesi",
+   "lat": 37.01534,
+   "lon": 37.38945,
+   "plan": "sehir",
+   "active": 1261,
+   "occ": 0.87,
+   "depts": {
+    "acil": {
+     "waiting": 82,
+     "inService": 34,
+     "occ": 0.952
+    },
+    "radyoloji": {
+     "waiting": 19,
+     "inService": 6,
+     "occ": 0.622
+    },
+    "kayit": {
+     "waiting": 20,
+     "inService": 7,
+     "occ": 0.556
+    },
+    "eczane": {
+     "waiting": 7,
+     "inService": 3,
+     "occ": 0.294
+    },
+    "kan": {
+     "waiting": 25,
+     "inService": 7,
+     "occ": 0.675
+    },
+    "kardiyoloji": {
+     "waiting": 23,
+     "inService": 7,
+     "occ": 0.597
+    },
+    "ekg": {
+     "waiting": 10,
+     "inService": 3,
+     "occ": 0.584
+    },
+    "dahiliye": {
+     "waiting": 30,
+     "inService": 9,
+     "occ": 0.666
+    },
+    "cocuk": {
+     "waiting": 31,
+     "inService": 8,
+     "occ": 0.73
+    },
+    "goz": {
+     "waiting": 22,
+     "inService": 6,
+     "occ": 0.689
+    },
+    "noroloji": {
+     "waiting": 18,
+     "inService": 5,
+     "occ": 0.644
+    },
+    "ortopedi": {
+     "waiting": 19,
+     "inService": 6,
+     "occ": 0.664
+    },
+    "ameliyathane": {
+     "waiting": 4,
+     "inService": 12,
+     "occ": 0.823
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 77,
+     "occ": 0.905
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 761,
+     "occ": 0.885
+    }
+   },
+   "ed": {
+    "doctors": 16,
+    "nurses": 34,
+    "triage": 12,
+    "red": 6,
+    "yellow": 32,
+    "green": 66,
+    "beds": 27,
+    "bedsTotal": 41,
+    "in1h": 52,
+    "out1h": 48
+   }
+  },
+  {
+   "id": "omu",
+   "name": "Ondokuz Mayıs Üniversitesi Hastanesi",
+   "short": "Ondokuz Mayıs",
+   "city": "Samsun",
+   "district": "Atakum",
+   "type": "Üniversite hastanesi",
+   "lat": 41.37186,
+   "lon": 36.21148,
+   "plan": "universite",
+   "active": 766,
+   "occ": 0.71,
+   "depts": {
+    "acil": {
+     "waiting": 52,
+     "inService": 26,
+     "occ": 0.741
+    },
+    "kayit": {
+     "waiting": 8,
+     "inService": 4,
+     "occ": 0.37
+    },
+    "radyoloji": {
+     "waiting": 10,
+     "inService": 4,
+     "occ": 0.49
+    },
+    "eczane": {
+     "waiting": 3,
+     "inService": 2,
+     "occ": 0.162
+    },
+    "kardiyoloji": {
+     "waiting": 32,
+     "inService": 5,
+     "occ": 0.866
+    },
+    "ekg": {
+     "waiting": 6,
+     "inService": 2,
+     "occ": 0.512
+    },
+    "dahiliye": {
+     "waiting": 13,
+     "inService": 6,
+     "occ": 0.48
+    },
+    "kan": {
+     "waiting": 5,
+     "inService": 5,
+     "occ": 0.216
+    },
+    "ortopedi": {
+     "waiting": 7,
+     "inService": 3,
+     "occ": 0.379
+    },
+    "goz": {
+     "waiting": 6,
+     "inService": 3,
+     "occ": 0.309
+    },
+    "cocuk": {
+     "waiting": 14,
+     "inService": 5,
+     "occ": 0.513
+    },
+    "noroloji": {
+     "waiting": 11,
+     "inService": 3,
+     "occ": 0.507
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 494,
+     "occ": 0.72
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 28,
+     "occ": 0.679
+    },
+    "ameliyathane": {
+     "waiting": 2,
+     "inService": 7,
+     "occ": 0.579
+    }
+   },
+   "ed": {
+    "doctors": 9,
+    "nurses": 19,
+    "triage": 8,
+    "red": 4,
+    "yellow": 22,
+    "green": 44,
+    "beds": 18,
+    "bedsTotal": 23,
+    "in1h": 28,
+    "out1h": 19
+   }
+  },
+  {
+   "id": "farabi",
+   "name": "KTÜ Farabi Hastanesi",
+   "short": "KTÜ Farabi",
+   "city": "Trabzon",
+   "district": "Ortahisar",
+   "type": "Üniversite hastanesi",
+   "lat": 40.99238,
+   "lon": 39.76938,
+   "plan": "universite",
+   "active": 710,
+   "occ": 0.74,
+   "depts": {
+    "acil": {
+     "waiting": 49,
+     "inService": 24,
+     "occ": 0.772
+    },
+    "kayit": {
+     "waiting": 7,
+     "inService": 4,
+     "occ": 0.389
+    },
+    "radyoloji": {
+     "waiting": 11,
+     "inService": 4,
+     "occ": 0.547
+    },
+    "eczane": {
+     "waiting": 3,
+     "inService": 2,
+     "occ": 0.169
+    },
+    "kardiyoloji": {
+     "waiting": 23,
+     "inService": 4,
+     "occ": 0.706
+    },
+    "ekg": {
+     "waiting": 4,
+     "inService": 2,
+     "occ": 0.4
+    },
+    "dahiliye": {
+     "waiting": 12,
+     "inService": 6,
+     "occ": 0.496
+    },
+    "kan": {
+     "waiting": 5,
+     "inService": 4,
+     "occ": 0.225
+    },
+    "ortopedi": {
+     "waiting": 6,
+     "inService": 3,
+     "occ": 0.391
+    },
+    "goz": {
+     "waiting": 9,
+     "inService": 3,
+     "occ": 0.43
+    },
+    "cocuk": {
+     "waiting": 10,
+     "inService": 4,
+     "occ": 0.443
+    },
+    "noroloji": {
+     "waiting": 9,
+     "inService": 3,
+     "occ": 0.491
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 465,
+     "occ": 0.75
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 26,
+     "occ": 0.708
+    },
+    "ameliyathane": {
+     "waiting": 2,
+     "inService": 6,
+     "occ": 0.603
+    }
+   },
+   "ed": {
+    "doctors": 8,
+    "nurses": 17,
+    "triage": 7,
+    "red": 4,
+    "yellow": 20,
+    "green": 42,
+    "beds": 17,
+    "bedsTotal": 21,
+    "in1h": 27,
+    "out1h": 18
+   }
+  },
+  {
+   "id": "ataturk",
+   "name": "Atatürk Üniversitesi Araştırma Hastanesi",
+   "short": "Atatürk Üniversitesi",
+   "city": "Erzurum",
+   "district": "Yakutiye",
+   "type": "Üniversite hastanesi",
+   "lat": 39.89691,
+   "lon": 41.24001,
+   "plan": "universite",
+   "active": 721,
+   "occ": 0.63,
+   "depts": {
+    "acil": {
+     "waiting": 48,
+     "inService": 28,
+     "occ": 0.657
+    },
+    "kayit": {
+     "waiting": 5,
+     "inService": 4,
+     "occ": 0.271
+    },
+    "radyoloji": {
+     "waiting": 11,
+     "inService": 4,
+     "occ": 0.466
+    },
+    "eczane": {
+     "waiting": 4,
+     "inService": 2,
+     "occ": 0.173
+    },
+    "kardiyoloji": {
+     "waiting": 26,
+     "inService": 5,
+     "occ": 0.69
+    },
+    "ekg": {
+     "waiting": 6,
+     "inService": 2,
+     "occ": 0.454
+    },
+    "dahiliye": {
+     "waiting": 15,
+     "inService": 7,
+     "occ": 0.493
+    },
+    "kan": {
+     "waiting": 5,
+     "inService": 5,
+     "occ": 0.213
+    },
+    "ortopedi": {
+     "waiting": 6,
+     "inService": 3,
+     "occ": 0.333
+    },
+    "goz": {
+     "waiting": 9,
+     "inService": 3,
+     "occ": 0.366
+    },
+    "cocuk": {
+     "waiting": 12,
+     "inService": 5,
+     "occ": 0.431
+    },
+    "noroloji": {
+     "waiting": 8,
+     "inService": 3,
+     "occ": 0.383
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 459,
+     "occ": 0.639
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 26,
+     "occ": 0.603
+    },
+    "ameliyathane": {
+     "waiting": 3,
+     "inService": 7,
+     "occ": 0.571
+    }
+   },
+   "ed": {
+    "doctors": 10,
+    "nurses": 20,
+    "triage": 8,
+    "red": 4,
+    "yellow": 21,
+    "green": 43,
+    "beds": 18,
+    "bedsTotal": 24,
+    "in1h": 26,
+    "out1h": 17
+   }
+  },
+  {
+   "id": "dicle",
+   "name": "Dicle Üniversitesi Hastanesi",
+   "short": "Dicle Üniversitesi",
+   "city": "Diyarbakır",
+   "district": "Sur",
+   "type": "Üniversite hastanesi",
+   "lat": 37.92014,
+   "lon": 40.26537,
+   "plan": "universite",
+   "active": 1064,
+   "occ": 0.85,
+   "depts": {
+    "acil": {
+     "waiting": 74,
+     "inService": 32,
+     "occ": 0.887
+    },
+    "kayit": {
+     "waiting": 9,
+     "inService": 5,
+     "occ": 0.407
+    },
+    "radyoloji": {
+     "waiting": 20,
+     "inService": 5,
+     "occ": 0.748
+    },
+    "eczane": {
+     "waiting": 4,
+     "inService": 3,
+     "occ": 0.194
+    },
+    "kardiyoloji": {
+     "waiting": 27,
+     "inService": 6,
+     "occ": 0.661
+    },
+    "ekg": {
+     "waiting": 8,
+     "inService": 3,
+     "occ": 0.536
+    },
+    "dahiliye": {
+     "waiting": 20,
+     "inService": 7,
+     "occ": 0.599
+    },
+    "kan": {
+     "waiting": 7,
+     "inService": 6,
+     "occ": 0.259
+    },
+    "ortopedi": {
+     "waiting": 11,
+     "inService": 4,
+     "occ": 0.499
+    },
+    "goz": {
+     "waiting": 12,
+     "inService": 4,
+     "occ": 0.453
+    },
+    "cocuk": {
+     "waiting": 22,
+     "inService": 6,
+     "occ": 0.652
+    },
+    "noroloji": {
+     "waiting": 12,
+     "inService": 4,
+     "occ": 0.501
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 703,
+     "occ": 0.862
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 39,
+     "occ": 0.813
+    },
+    "ameliyathane": {
+     "waiting": 3,
+     "inService": 8,
+     "occ": 0.693
+    }
+   },
+   "ed": {
+    "doctors": 11,
+    "nurses": 22,
+    "triage": 11,
+    "red": 5,
+    "yellow": 30,
+    "green": 60,
+    "beds": 25,
+    "bedsTotal": 28,
+    "in1h": 40,
+    "out1h": 27
+   }
+  },
+  {
+   "id": "dursunodabas",
+   "name": "Van YYÜ Dursun Odabaş Tıp Merkezi",
+   "short": "Dursun Odabaş",
+   "city": "Van",
+   "district": "Tuşba",
+   "type": "Üniversite hastanesi",
+   "lat": 38.57595,
+   "lon": 43.29722,
+   "plan": "universite",
+   "active": 617,
+   "occ": 0.67,
+   "depts": {
+    "acil": {
+     "waiting": 42,
+     "inService": 23,
+     "occ": 0.699
+    },
+    "kayit": {
+     "waiting": 4,
+     "inService": 3,
+     "occ": 0.28
+    },
+    "radyoloji": {
+     "waiting": 7,
+     "inService": 3,
+     "occ": 0.413
+    },
+    "eczane": {
+     "waiting": 2,
+     "inService": 2,
+     "occ": 0.153
+    },
+    "kardiyoloji": {
+     "waiting": 15,
+     "inService": 4,
+     "occ": 0.525
+    },
+    "ekg": {
+     "waiting": 5,
+     "inService": 2,
+     "occ": 0.493
+    },
+    "dahiliye": {
+     "waiting": 16,
+     "inService": 5,
+     "occ": 0.612
+    },
+    "kan": {
+     "waiting": 5,
+     "inService": 4,
+     "occ": 0.229
+    },
+    "ortopedi": {
+     "waiting": 7,
+     "inService": 3,
+     "occ": 0.437
+    },
+    "goz": {
+     "waiting": 6,
+     "inService": 3,
+     "occ": 0.321
+    },
+    "cocuk": {
+     "waiting": 13,
+     "inService": 4,
+     "occ": 0.52
+    },
+    "noroloji": {
+     "waiting": 7,
+     "inService": 3,
+     "occ": 0.404
+    },
+    "servis": {
+     "waiting": 0,
+     "inService": 399,
+     "occ": 0.679
+    },
+    "ybu": {
+     "waiting": 0,
+     "inService": 22,
+     "occ": 0.641
+    },
+    "ameliyathane": {
+     "waiting": 2,
+     "inService": 6,
+     "occ": 0.546
+    }
+   },
+   "ed": {
+    "doctors": 8,
+    "nurses": 16,
+    "triage": 7,
+    "red": 3,
+    "yellow": 18,
+    "green": 37,
+    "beds": 15,
+    "bedsTotal": 20,
+    "in1h": 23,
+    "out1h": 15
    }
   }
  ],
@@ -785,5 +2999,789 @@
    24
   ]
  ],
- "seedExits": 65
+ "seedExits": 65,
+ "plans": {
+  "universite": {
+   "name": "Üniversite hastanesi",
+   "glb": "models/twin.glb",
+   "building": null,
+   "half": 12,
+   "ext": 25,
+   "cols": 2,
+   "floors": [
+    "Zemin kat",
+    "1. kat",
+    "2. kat",
+    "3. kat"
+   ],
+   "hub": [
+    10.2,
+    2.4
+   ],
+   "entry": [
+    9.5,
+    -5.5
+   ],
+   "rooms": {
+    "acil": {
+     "floor": 0,
+     "room": [
+      -12,
+      1,
+      2,
+      7
+     ]
+    },
+    "kayit": {
+     "floor": 0,
+     "room": [
+      2,
+      1,
+      9,
+      7
+     ]
+    },
+    "radyoloji": {
+     "floor": 0,
+     "room": [
+      -12,
+      -7,
+      0,
+      -1
+     ]
+    },
+    "eczane": {
+     "floor": 0,
+     "room": [
+      0,
+      -7,
+      7,
+      -1
+     ]
+    },
+    "kardiyoloji": {
+     "floor": 1,
+     "room": [
+      -12,
+      1,
+      -1,
+      7
+     ]
+    },
+    "ekg": {
+     "floor": 1,
+     "room": [
+      -1,
+      1,
+      9,
+      7
+     ]
+    },
+    "dahiliye": {
+     "floor": 1,
+     "room": [
+      -12,
+      -7,
+      1,
+      -1
+     ]
+    },
+    "kan": {
+     "floor": 1,
+     "room": [
+      1,
+      -7,
+      12,
+      -1
+     ]
+    },
+    "ortopedi": {
+     "floor": 2,
+     "room": [
+      -12,
+      1,
+      -1,
+      7
+     ]
+    },
+    "goz": {
+     "floor": 2,
+     "room": [
+      -1,
+      1,
+      9,
+      7
+     ]
+    },
+    "cocuk": {
+     "floor": 2,
+     "room": [
+      -12,
+      -7,
+      1,
+      -1
+     ]
+    },
+    "noroloji": {
+     "floor": 2,
+     "room": [
+      1,
+      -7,
+      12,
+      -1
+     ]
+    },
+    "servis": {
+     "floor": 3,
+     "room": [
+      -12,
+      1,
+      9,
+      7
+     ]
+    },
+    "ybu": {
+     "floor": 3,
+     "room": [
+      -12,
+      -7,
+      0,
+      -1
+     ]
+    },
+    "ameliyathane": {
+     "floor": 3,
+     "room": [
+      0,
+      -7,
+      12,
+      -1
+     ]
+    }
+   }
+  },
+  "sehir": {
+   "name": "Şehir hastanesi",
+   "glb": "models/twin_sehir.glb",
+   "building": "models/bina_sehir.glb",
+   "half": 18,
+   "ext": 44,
+   "cols": 1,
+   "floors": [
+    "Zemin kat",
+    "1. kat",
+    "2. kat"
+   ],
+   "hub": [
+    0,
+    2.4
+   ],
+   "entry": [
+    0,
+    -5.5
+   ],
+   "rooms": {
+    "acil": {
+     "floor": 0,
+     "room": [
+      -18,
+      1,
+      -3,
+      7
+     ]
+    },
+    "radyoloji": {
+     "floor": 0,
+     "room": [
+      3,
+      1,
+      18,
+      7
+     ]
+    },
+    "kayit": {
+     "floor": 0,
+     "room": [
+      -18,
+      -7,
+      -9,
+      -1
+     ]
+    },
+    "eczane": {
+     "floor": 0,
+     "room": [
+      -9,
+      -7,
+      -3,
+      -1
+     ]
+    },
+    "kan": {
+     "floor": 0,
+     "room": [
+      3,
+      -7,
+      18,
+      -1
+     ]
+    },
+    "kardiyoloji": {
+     "floor": 1,
+     "room": [
+      -18,
+      1,
+      -9,
+      7
+     ]
+    },
+    "ekg": {
+     "floor": 1,
+     "room": [
+      -9,
+      1,
+      -3,
+      7
+     ]
+    },
+    "dahiliye": {
+     "floor": 1,
+     "room": [
+      3,
+      1,
+      18,
+      7
+     ]
+    },
+    "cocuk": {
+     "floor": 1,
+     "room": [
+      -18,
+      -7,
+      -3,
+      -1
+     ]
+    },
+    "goz": {
+     "floor": 1,
+     "room": [
+      3,
+      -7,
+      10.5,
+      -1
+     ]
+    },
+    "noroloji": {
+     "floor": 1,
+     "room": [
+      10.5,
+      -7,
+      18,
+      -1
+     ]
+    },
+    "ortopedi": {
+     "floor": 2,
+     "room": [
+      -18,
+      1,
+      -3,
+      7
+     ]
+    },
+    "ameliyathane": {
+     "floor": 2,
+     "room": [
+      3,
+      1,
+      18,
+      7
+     ]
+    },
+    "ybu": {
+     "floor": 2,
+     "room": [
+      -18,
+      -7,
+      -3,
+      -1
+     ]
+    },
+    "servis": {
+     "floor": 2,
+     "room": [
+      3,
+      -7,
+      18,
+      -1
+     ]
+    }
+   }
+  },
+  "ilce": {
+   "name": "İlçe devlet hastanesi",
+   "glb": "models/twin_ilce.glb",
+   "building": "models/bina_ilce.glb",
+   "half": 13,
+   "ext": 27,
+   "cols": 1,
+   "floors": [
+    "Zemin kat",
+    "1. kat"
+   ],
+   "hub": [
+    10.4,
+    2.4
+   ],
+   "entry": [
+    1.5,
+    -5.5
+   ],
+   "rooms": {
+    "acil": {
+     "floor": 0,
+     "room": [
+      -13,
+      1,
+      -4,
+      7
+     ]
+    },
+    "kayit": {
+     "floor": 0,
+     "room": [
+      -4,
+      1,
+      1,
+      7
+     ]
+    },
+    "radyoloji": {
+     "floor": 0,
+     "room": [
+      1,
+      1,
+      9,
+      7
+     ]
+    },
+    "kan": {
+     "floor": 0,
+     "room": [
+      -13,
+      -7,
+      -6,
+      -1
+     ]
+    },
+    "eczane": {
+     "floor": 0,
+     "room": [
+      -6,
+      -7,
+      -1,
+      -1
+     ]
+    },
+    "dahiliye": {
+     "floor": 0,
+     "room": [
+      4,
+      -7,
+      13,
+      -1
+     ]
+    },
+    "servis": {
+     "floor": 1,
+     "room": [
+      -13,
+      1,
+      -1,
+      7
+     ]
+    },
+    "ameliyathane": {
+     "floor": 1,
+     "room": [
+      -1,
+      1,
+      9,
+      7
+     ]
+    },
+    "cocuk": {
+     "floor": 1,
+     "room": [
+      -13,
+      -7,
+      -7,
+      -1
+     ]
+    },
+    "ortopedi": {
+     "floor": 1,
+     "room": [
+      -7,
+      -7,
+      -1,
+      -1
+     ]
+    },
+    "goz": {
+     "floor": 1,
+     "room": [
+      -1,
+      -7,
+      4,
+      -1
+     ]
+    },
+    "ekg": {
+     "floor": 1,
+     "room": [
+      4,
+      -7,
+      8,
+      -1
+     ]
+    },
+    "kardiyoloji": {
+     "floor": 1,
+     "room": [
+      8,
+      -7,
+      13,
+      -1
+     ]
+    }
+   }
+  }
+ },
+ "cities": {
+  "Adana": [
+   36.9969,
+   35.3181
+  ],
+  "Adıyaman": [
+   37.7704,
+   38.2799
+  ],
+  "Afyonkarahisar": [
+   38.7504,
+   30.55
+  ],
+  "Ağrı": [
+   39.7198,
+   43.0513
+  ],
+  "Aksaray": [
+   38.3687,
+   34.037
+  ],
+  "Amasya": [
+   40.6537,
+   35.833
+  ],
+  "Ankara": [
+   39.9292,
+   32.8624
+  ],
+  "Antalya": [
+   36.8919,
+   30.698
+  ],
+  "Ardahan": [
+   41.1105,
+   42.7022
+  ],
+  "Artvin": [
+   41.183,
+   41.818
+  ],
+  "Aydın": [
+   37.85,
+   27.85
+  ],
+  "Balıkesir": [
+   39.6504,
+   27.89
+  ],
+  "Bartın": [
+   41.6344,
+   32.3375
+  ],
+  "Batman": [
+   37.8904,
+   41.14
+  ],
+  "Bayburt": [
+   40.2552,
+   40.2249
+  ],
+  "Bilecik": [
+   40.15,
+   29.983
+  ],
+  "Bingöl": [
+   38.885,
+   40.498
+  ],
+  "Bitlis": [
+   38.394,
+   42.123
+  ],
+  "Bolu": [
+   40.7363,
+   31.6061
+  ],
+  "Burdur": [
+   37.7167,
+   30.2833
+  ],
+  "Bursa": [
+   40.2019,
+   29.0681
+  ],
+  "Çanakkale": [
+   40.1459,
+   26.4064
+  ],
+  "Çankırı": [
+   40.607,
+   33.621
+  ],
+  "Çorum": [
+   40.52,
+   34.95
+  ],
+  "Denizli": [
+   37.7704,
+   29.08
+  ],
+  "Diyarbakır": [
+   37.9204,
+   40.23
+  ],
+  "Düzce": [
+   40.8438,
+   31.1565
+  ],
+  "Edirne": [
+   41.6704,
+   26.57
+  ],
+  "Elazığ": [
+   38.68,
+   39.23
+  ],
+  "Erzincan": [
+   39.7527,
+   39.4928
+  ],
+  "Erzurum": [
+   39.9204,
+   41.29
+  ],
+  "Eskişehir": [
+   39.795,
+   30.53
+  ],
+  "Gaziantep": [
+   37.0769,
+   37.383
+  ],
+  "Giresun": [
+   40.913,
+   38.39
+  ],
+  "Gümüşhane": [
+   40.464,
+   39.484
+  ],
+  "Hakkari": [
+   37.5744,
+   43.7408
+  ],
+  "Hatay": [
+   36.2333,
+   36.1167
+  ],
+  "Iğdır": [
+   39.9237,
+   44.045
+  ],
+  "Isparta": [
+   37.77,
+   30.53
+  ],
+  "İstanbul": [
+   41.0176,
+   28.9743
+  ],
+  "İzmir": [
+   38.4381,
+   27.1498
+  ],
+  "Kahramanmaraş": [
+   37.61,
+   36.945
+  ],
+  "Karabük": [
+   41.2,
+   32.6
+  ],
+  "Karaman": [
+   37.1815,
+   33.215
+  ],
+  "Kars": [
+   40.6085,
+   43.0975
+  ],
+  "Kastamonu": [
+   41.389,
+   33.783
+  ],
+  "Kayseri": [
+   38.735,
+   35.49
+  ],
+  "Kilis": [
+   36.7204,
+   37.12
+  ],
+  "Kırıkkale": [
+   39.8504,
+   33.53
+  ],
+  "Kırklareli": [
+   41.743,
+   27.226
+  ],
+  "Kırşehir": [
+   39.142,
+   34.171
+  ],
+  "Kocaeli": [
+   40.776,
+   29.9306
+  ],
+  "Konya": [
+   37.877,
+   32.4731
+  ],
+  "Kütahya": [
+   39.42,
+   29.93
+  ],
+  "Malatya": [
+   38.3704,
+   38.3
+  ],
+  "Manisa": [
+   38.6304,
+   27.44
+  ],
+  "Mardin": [
+   37.3115,
+   40.7427
+  ],
+  "Mersin": [
+   36.8,
+   34.62
+  ],
+  "Muğla": [
+   37.2164,
+   28.3639
+  ],
+  "Muş": [
+   38.749,
+   41.4969
+  ],
+  "Nevşehir": [
+   38.624,
+   34.724
+  ],
+  "Niğde": [
+   37.976,
+   34.694
+  ],
+  "Ordu": [
+   41.0004,
+   37.8699
+  ],
+  "Osmaniye": [
+   37.0742,
+   36.2478
+  ],
+  "Rize": [
+   41.0208,
+   40.5219
+  ],
+  "Sakarya": [
+   40.8,
+   30.415
+  ],
+  "Samsun": [
+   41.28,
+   36.3437
+  ],
+  "Şanlıurfa": [
+   37.17,
+   38.795
+  ],
+  "Siirt": [
+   37.944,
+   41.933
+  ],
+  "Sinop": [
+   42.023,
+   35.153
+  ],
+  "Şırnak": [
+   37.5164,
+   42.4611
+  ],
+  "Sivas": [
+   39.7454,
+   37.035
+  ],
+  "Tekirdağ": [
+   40.9909,
+   27.51
+  ],
+  "Tokat": [
+   40.306,
+   36.563
+  ],
+  "Trabzon": [
+   40.98,
+   39.72
+  ],
+  "Tunceli": [
+   39.1167,
+   39.5333
+  ],
+  "Uşak": [
+   38.6804,
+   29.42
+  ],
+  "Van": [
+   38.4954,
+   43.4
+  ],
+  "Yalova": [
+   40.655,
+   29.2769
+  ],
+  "Yozgat": [
+   39.818,
+   34.815
+  ],
+  "Zonguldak": [
+   41.4304,
+   31.78
+  ]
+ }
 }

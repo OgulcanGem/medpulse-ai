@@ -3,11 +3,16 @@ Kurallar frontend/src/sim/engine.ts ile aynıdır; çıktı biçimi frontend/src
 import datetime as dt, json, math, pathlib, random
 from collections import Counter, deque
 import simpy, numpy as np, xgboost as xgb
+from . import hospital
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 CFG=json.loads((ROOT/'shared/config.json').read_text('utf8')); DEP=CFG['departments']; ROUTE=CFG['routing']; HOSP={h['id']:h for h in CFG['hospitals']}
 MODEL=json.loads((ROOT/'shared/model.json').read_text('utf8')); BOOST=[]
 for _h in MODEL['horizons']:
-    _b=xgb.Booster(); _b.load_model(ROOT/f'shared/xgb_{_h}.json'); BOOST.append(_b)
+    _b=xgb.Booster(); _b.load_model(ROOT/f'shared/xgb_{_h}.json'); _b.set_param({'nthread':1}); BOOST.append(_b)
+def set_custom(l):
+    """Sonradan eklenen hastaneleri listeye işler; hazır beş hastaneye dokunmaz."""
+    CFG['hospitals']=[h for h in CFG['hospitals'] if not h.get('custom')]+l; HOSP.clear(); HOSP.update({h['id']:h for h in CFG['hospitals']})
+def customs(): return [h for h in CFG['hospitals'] if h.get('custom')]
 BED={'servis','ybu'}; PRI={'red':0,'yellow':1,'green':2}; START=CFG['startHour']
 clip=lambda x,a,b:min(b,max(a,x))
 def prof(p,h): i=int(h)%24; f=h%1; return p[i]*(1-f)+p[(i+1)%24]*f
@@ -66,7 +71,7 @@ class Hospital:
     def active(s,k):
         d=s.d[k]; h=s.w.hour
         if k in BED: return d.servers
-        if k=='acil': return d.servers*clip((prof(CFG['edProfile'],h)/prof(CFG['edProfile'],START))**.9,.45,1.45)*(1+clip((d.occ-.85)*1.5,0,.7))
+        if k=='acil': return d.servers*clip((prof(CFG['edProfile'],h)/prof(CFG['edProfile'],START))**.9,.75,1.45)*(1+clip((d.occ-.85)*1.5,0,.7))
         if DEP[k]['always']: return max(1,d.servers*(1 if 7.5<h<18 else .6))
         return d.servers if 7.9<h<21 else 0
     def rate(s,k):
@@ -138,7 +143,7 @@ class Hospital:
         return n
     def dsnap(s,k):
         d=s.d[k]; t=s.thr(k); a=s.active(k); i60=s.inflow(k,60); bed=k in BED; out=min(d.n+i60,len(d.busy)/d.service*60 if bed else t)
-        return dict(waiting=len(d.waiting),inService=len(d.busy),servers=round(d.servers),staff=s.doctors if k=='acil' else max(1,round(d.servers/d.per)),occ=d.occ,waitOcc=0 if bed else len(d.waiting)/max(1,d.cap-d.servers),avgWait=len(d.waiting)/t*60 if d.waiting and a else 0,perHour=t,in15=s.inflow(k,15),cap15=t/4,occ60=max(0,d.n+i60-out)/d.cap,open=a>0)
+        return dict(waiting=len(d.waiting),inService=len(d.busy),servers=round(d.servers),staff=s.doctors if k=='acil' else max(1,round(d.servers/d.per)),occ=d.occ,waitOcc=0 if bed else len(d.waiting)/max(1,d.cap-d.servers),avgWait=len(d.waiting)/t*60 if d.waiting and a else 0,perHour=t,in15=s.inflow(k,15),cap15=t/4,occ60=max(0 if bed else i60*d.service/60,d.n+i60-out)/d.cap,open=a>0)
     def features(s):
         a=s.d['acil']; h=s.w.hour; w=2*math.pi*h/24; H=s.hist; at=lambda m:H[max(0,len(H)-1-m//5)][1]; W=s.w.weather; e=s.cfg['ed']
         return [a.occ,at(30),at(60),len(s.ed_in)/a.cap,len(s.ed_out)/a.cap,math.sin(w),math.cos(w),math.sin(2*w),math.cos(2*w),W['dow'],int(W['holiday']),W['temp'],int(W['rain']),W['flu'],s.doctors/e['doctors'],e['in1h']*4*prof(CFG['opProfile'],h)*(W['dow']<5)/a.cap,a.service*(e['doctors']/s.doctors)**.5,int(e['in1h']<20)]
@@ -199,9 +204,30 @@ class World:
         elif t=='pause': s.paused=bool(c['value'])
         elif t=='add':
             n=int(clip(int(c['n']),1,300)); h=s.h[c['hosp']]; a,b,e=round(n*.4),round(n*.3),round(n*.15); h.send('acil',a,10); h.send('kayit',b,10); h.send('dahiliye',e,10); h.send('cocuk',n-a-b-e,10); s.note(c['hosp'],f'{n} yeni hasta hastaneye giriş yapıyor')
+        elif t=='hospital':
+            h=hospital.build(hospital.clean(c['form'],CFG),CFG); old=HOSP.get(h['id'])
+            if (old and not old.get('custom')) or len(customs())>=20: raise ValueError('Hastane eklenemedi')
+            set_custom([x for x in customs() if x['id']!=h['id']]+[h]); s.h[h['id']]=Hospital(s,h)
+        elif t=='removeHospital':
+            if HOSP.get(c['id'],{}).get('custom'): set_custom([x for x in customs() if x['id']!=c['id']]); s.h.pop(c['id'],None); s.log=deque([l for l in s.log if l['hosp']!=c['id']],maxlen=12)
         elif t=='scenario': s.scenario(c['hosp'],c['kind'])
         elif t=='staff': n=int(clip(int(c['delta']),-20,20)); s.h[c['hosp']].staff(c['dept'],n); s.note(c['hosp'],f"{DEP[c['dept']]['name']}: personel {n:+d}")
-    def snapshot(s): return dict(t=s.day0+s.env.now*6e4,speed=s.speed,paused=s.paused,weather=s.weather,hospitals={k:h.snap() for k,h in s.h.items()},log=list(s.log))
+    def snapshot(s): return dict(t=s.day0+s.env.now*6e4,speed=s.speed,paused=s.paused,weather=s.weather,hospitals={k:h.snap() for k,h in s.h.items()},log=list(s.log),custom=customs())
+    def hours(s,hosp,state,t0,runs=3):
+        """Kopyayı 24 saat ileri çalıştırır, her tam saatin çevresindeki ortalama doluluğu verir. Ayrı iş parçacığında çalışabilir."""
+        rows=[dict(t=0,occ=0.,depts={}) for _ in range(24)]
+        for r in range(runs):
+            w=World(500+r*91,hosp,state,t0,s); h=w.h[hosp]; w.advance(.001)
+            for i,row in enumerate(rows):
+                if i: w.advance(60-t0%60 if i==1 else 40)
+                n=3 if i else 1; row['t']=s.day0+round(w.env.now)*6e4
+                for q in range(n):
+                    if q: w.advance(10)
+                    row['occ']+=h.general/runs/n
+                    for k,d in h.d.items():
+                        if q==0 and h.active(k)<=0: row['depts'][k]=None
+                        elif not(q and row['depts'][k] is None): row['depts'][k]=(row['depts'].get(k) or 0)+d.occ/runs/n
+        return rows
     def what_if(s,hosp,dept,changes,minutes=60,runs=8):
         st=s.h[hosp].state(); N=round(minutes/5); keys=('wait','perHour','occ','waiting'); acc=[dict.fromkeys(keys,0.) for _ in(0,1)]; ser=np.zeros((2,N+1)); oth=[Counter(),Counter()]
         col=lambda h:dict(zip(keys,(lambda q:(q['avgWait'],q['perHour'],q['occ'],q['waiting']))(h.dsnap(dept))))

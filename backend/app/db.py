@@ -1,6 +1,6 @@
 """Ölçümlerin kalıcı kaydı. DATABASE_URL verilmezse yerel SQLite dosyası kullanılır."""
 import os, datetime as dt
-from sqlalchemy import create_engine, String, Float, Integer, DateTime, Index, select
+from sqlalchemy import create_engine, String, Float, Integer, DateTime, Index, JSON, delete, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
 engine=create_engine(os.getenv('DATABASE_URL','sqlite:///medpulse.db'),pool_pre_ping=True)
 class Base(DeclarativeBase): pass
@@ -14,6 +14,13 @@ class Prediction(Base):
 class AlertRow(Base):
     __tablename__='alerts'
     id:Mapped[int]=mapped_column(primary_key=True); at:Mapped[dt.datetime]=mapped_column(DateTime(timezone=True)); hospital:Mapped[str]=mapped_column(String(32),index=True); code:Mapped[str]=mapped_column(String(48)); level:Mapped[str]=mapped_column(String(12)); text:Mapped[str]=mapped_column(String(400))
+class HospitalRow(Base):
+    __tablename__='custom_hospitals'
+    id:Mapped[str]=mapped_column(String(32),primary_key=True); config:Mapped[dict]=mapped_column(JSON)
+def hospitals():
+    with Session(engine) as s: return [r.config for r in s.scalars(select(HospitalRow).order_by(HospitalRow.id))]
+def save_hospitals(l):
+    with Session(engine) as s: s.execute(delete(HospitalRow)); s.add_all([HospitalRow(id=h['id'],config=h) for h in l]); s.commit()
 def init(): Base.metadata.create_all(engine)
 def save(snap,seen):
     at=dt.datetime.fromtimestamp(snap['t']/1000,dt.timezone.utc); rows=[]

@@ -1,6 +1,6 @@
 import ForecastChart from '../ui/ForecastChart'
 import { Meter, Occ, Stage, Stat } from '../ui/bits'
-import { CFG } from '../config'
+import { near } from '../config'
 import { LEVELS, level, pct } from '../level'
 import { setHosp, useStore } from '../store'
 const TRI = [['red', 'Kırmızı alan', 'Hemen müdahale'], ['yellow', 'Sarı alan', 'Öncelikli muayene'], ['green', 'Yeşil alan', 'Ayaktan muayene']] as const
@@ -15,7 +15,7 @@ export default function Acil() {
         <div className="ruler"><div>{LEVELS.map((l, i) => <i key={l.key} style={{ background: l.color, flex: (i === 3 ? 1.3 : l.max) - (i ? LEVELS[i - 1].max : 0) }} />)}</div><span style={{ left: `${Math.min(1, h.edOcc / 1.3) * 100}%` }} /></div>
         <p className="ends"><span>Boş</span><span style={{ left: `${100 / 1.3}%` }}>Kapasite</span></p>
         <p className="muted">{h.edOcc >= 1 ? 'Planlanan kapasitenin üzerinde hasta var.' : `Kapasiteye kadar yaklaşık ${Math.max(0, Math.round(e.active / h.edOcc - e.active))} kişilik yer kaldı.`} {level(h.edOcc).key === 'full' ? 'Beklemeler uzayabilir.' : ''}</p>
-        <div className="rivals"><h3>Diğer acil servisler</h3><ul className="bars">{CFG.hospitals.filter(x => x.id !== h.id).map(x => <li key={x.id}><button className="link" onClick={() => setHosp(x.id)}>{x.short}</button><Meter v={snap.hospitals[x.id].edOcc} label={x.short} /><b>{pct(snap.hospitals[x.id].edOcc)}</b></li>)}</ul></div>
+        <div className="rivals"><h3>Diğer acil servisler</h3><ul className="bars">{near(h.id, 6).filter(x => x.id !== h.id).map(x => <li key={x.id}><button className="link" onClick={() => setHosp(x.id)}>{x.short}</button><Meter v={snap.hospitals[x.id].edOcc} label={x.short} /><b>{pct(snap.hospitals[x.id].edOcc)}</b></li>)}</ul></div>
       </section>
       <section className="card">
         <h2>Tıbbi triyaj</h2>
