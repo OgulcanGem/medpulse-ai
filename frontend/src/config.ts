@@ -2,7 +2,7 @@ import raw from '../../shared/config.json'
 import type { Room } from './sim/types'
 export type PlanId = 'universite' | 'sehir' | 'ilce'
 /** 3D kat modeli: blender/hospital_twin.py aynı yerleşimden üretir. hub: asansör, entry: giriş (x, y). */
-export interface Plan { name: string; glb: string; building: string | null; half: number; ext: number; cols: number; floors: string[]; hub: [number, number]; entry: [number, number]; rooms: Record<string, { floor: number; room: [number, number, number, number] }> }
+export interface Plan { name: string; glb: string; half: number; ext: number; cols: number; floors: string[]; hub: [number, number]; entry: [number, number]; rooms: Record<string, { floor: number; room: [number, number, number, number] }> }
 export interface HospCfg {
   id: string; name: string; short: string; city: string; district: string; type: string; lat: number; lon: number; plan: PlanId; custom?: boolean; active: number; occ: number
   depts: Record<string, { waiting: number; inService: number; occ: number }>

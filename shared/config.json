@@ -3004,7 +3004,6 @@
   "universite": {
    "name": "Üniversite hastanesi",
    "glb": "models/twin.glb",
-   "building": null,
    "half": 12,
    "ext": 25,
    "cols": 2,
@@ -3163,7 +3162,6 @@
   "sehir": {
    "name": "Şehir hastanesi",
    "glb": "models/twin_sehir.glb",
-   "building": "models/bina_sehir.glb",
    "half": 18,
    "ext": 44,
    "cols": 1,
@@ -3321,7 +3319,6 @@
   "ilce": {
    "name": "İlçe devlet hastanesi",
    "glb": "models/twin_ilce.glb",
-   "building": "models/bina_ilce.glb",
    "half": 13,
    "ext": 27,
    "cols": 1,

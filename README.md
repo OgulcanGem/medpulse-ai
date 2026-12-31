@@ -54,9 +54,22 @@ Yönetim görünümünde **Hastaneler** sayfasından bina tipi, il, konum, kapas
 
 ## Sağlık asistanı
 
-Asistan varsayılan olarak tarayıcıda çalışan kurallı bir asistandır: canlı yoğunluğu ve saatlik tahmini okur, şikâyete göre bölüm söyler, kısa genel sağlık bilgisi verir. Tanı koymaz, ilaç önermez. Acil belirtide önce 112'ye yönlendirir.
+Asistan 70'ten fazla hastalık (nedir, belirtiler, nedenler, tanı, evde yapılabilecekler, ne zaman başvurmalı) ve 20 hekim dalı için hazır bilgi içerir (`frontend/src/health.ts`). Şikâyet yazılınca önce tehlike belirtisini, sonra süreyi ve ayırt edici belirtileri sorar. Sonunda olası nedenleri anlatır ve bir hekim kartı gösterir: bakacak uzman, yakındaki hastanelerde o bölümün doluluğu, en sakin saat ve MHRS bağlantısı. Tanı koymaz, ilaç önermez, doktor adı uydurmaz. Acil belirtide önce 112'ye yönlendirir. Bilgiler hekim denetiminden geçmemiştir, gerçek kullanımdan önce geçmelidir.
 
-Sunucu biçiminde `ANTHROPIC_API_KEY` ortam değişkeni verilirse genel sorular Claude'a (`claude-opus-5-6`) iletilir. Acil belirti denetimi ve yoğunluk yanıtları yine sitede hazırlanır. Bu model için Anthropic hesabında 30 günlük veri saklama gerekir, kullanım ücretlidir. Adres başına saatlik soru sınırı `MEDPULSE_AI_HOURLY` ile değişir (varsayılan 30).
+Sağlık sorularını dil modeli de yanıtlayabilir:
+
+- **Sunucuyla:** `ANTHROPIC_API_KEY` ortam değişkeni verilirse sorular Claude'a (`claude-opus-5-6`) iletilir. Bu model için Anthropic hesabında 30 günlük veri saklama gerekir, kullanım ücretlidir. Adres başına saatlik soru sınırı `MEDPULSE_AI_HOURLY` ile değişir (varsayılan 30).
+- **Claude içinde açılan önizlemede:** Kişinin izniyle kendi Claude hesabı kullanılır.
+
+Her durumda acil belirti denetimi ve yoğunluk yanıtları sitede hazırlanır.
+
+## Hareketli arka plan
+
+Arka plan Blender'da kurulan bir acil servis sahnesidir (`blender/acil.py`): iki ambulans, sedye ekibi, doktor, trafik ve ıslak zemin. Üç kamera açısı 12 saniyelik kesintisiz döngü olarak işlenir ve `frontend/public/sahne/` içine video olarak yazılır. Hareket sayfanın altındaki düğmeyle durdurulabilir. Tepe lambaları ışığa duyarlı kişiler için saniyede üç çakmanın altında tutulur.
+
+```bash
+python blender/acil.py yol /tmp/kare/yol && blender/acil_video.sh /tmp/kare/yol yol   # yol, giris, genis
+```
 
 ## Çalıştırma
 
@@ -86,9 +99,9 @@ Yalnızca arayüzü geliştirmek için `cd frontend && npm install && npm run de
 | `frontend/` | React, TypeScript, Three.js, Leaflet, ECharts |
 | `backend/` | FastAPI, SimPy, XGBoost, SQLAlchemy |
 | `shared/` | Hastane ve bölüm ayarları, eğitilmiş modeller |
-| `blender/` | 3B şehir ve hastane sahneleri ile onları üreten betikler |
+| `blender/` | Acil servis sahnesi, dijital ikiz modelleri ve onları üreten betikler |
 
-3B modelleri yeniden üretmek için Blender'ın Python modülünü (`pip install bpy`) kurup `python blender/city_background.py` ve `python blender/hospital_twin.py [universite|sehir|ilce]` ve `python blender/buildings.py [sehir|ilce]` komutlarını çalıştırın. Hızlı deneme için `--hizli` ekleyin.
+3B modelleri yeniden üretmek için Blender'ın Python modülünü (`pip install bpy`) kurup `python blender/hospital_twin.py [universite|sehir|ilce]` komutunu çalıştırın. `city_background.py` ve `buildings.py` hastane ekleme ekranındaki bina resimlerinin kaynağıdır. Hızlı deneme için `--hizli` ekleyin.
 
 ## Tahmin modeli
 

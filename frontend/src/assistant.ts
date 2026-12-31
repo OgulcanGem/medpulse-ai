@@ -3,10 +3,11 @@ import { clock, level, pct } from './level'
 import { at, blend, hourOf } from './hourly'
 import { getState, hours } from './store'
 import type { HourRow } from './sim/types'
+import { condOf, CRISIS_TEXT, health, symptoms, type Talk } from './triage'
 
 /** Kurallı sağlık asistanı: yanıtlar canlı veriden ve sabit, temkinli bilgi metinlerinden üretilir. Tanı koymaz, ilaç ya da doz önermez. */
-export interface Reply { text: string; kind: 'urgent' | 'data' | 'info' | 'none'; more?: string[]; link?: [string, string] }
-export interface Memory { hosp?: string; dept?: string }
+export interface Reply { text: string; kind: 'urgent' | 'data' | 'info' | 'ask' | 'none'; more?: string[]; link?: [string, string]; /** başlıklı bölümler */ sec?: [string, string][]; /** yönlendirilen dal (health.ts, SPEC) */ doc?: string; em?: boolean }
+export interface Memory { hosp?: string; dept?: string; cond?: string; spec?: string; talk?: Talk }
 const GENERIC = new Set(['devlet', 'hastane', 'egitim', 'ozel'])
 export const norm = (s: string) => s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, c => 'cgiosuaiu'['çğıöşüâîû'.indexOf(c)]).replace(/[’']/g, ' ').replace(/[^a-z0-9:%. ]+/g, ' ').replace(/\s+/g, ' ').trim()
 
@@ -23,15 +24,6 @@ const URGENT: [RegExp, string][] = [
   [/hamile\w* .{0,20}(kanam|siddetli)|dogum basla|su\w* geldi/, 'Gebelikte bu belirti'],
 ]
 const WORDS: [string, RegExp][] = [['acil', /\bacil/], ['kardiyoloji', /kardiyo|kalp dokt/], ['dahiliye', /dahiliye|ic hastalik/], ['ortopedi', /ortoped/], ['radyoloji', /radyoloj|rontgen|\bmr\b|tomografi|ultrason/], ['kan', /kan (al|ver|tahl)|tahlil|laboratuvar/], ['eczane', /eczane/], ['ekg', /\bekg\b/], ['goz', /\bgoz/], ['cocuk', /cocuk|pediatri|bebek/], ['noroloji', /norolo/], ['kayit', /hasta kayit|kayit masasi/], ['ameliyathane', /ameliyat/], ['ybu', /yogun bakim/], ['servis', /yatan hasta|yatak servis/]]
-const SYMPTOM: [RegExp, string, string][] = [
-  [/kirik|kiril/, 'acil', 'Kırık şüphesinde bölgeyi oynatmadan acil servise başvur. Kemik görünüyorsa, his kaybı ya da şiddetli kanama varsa 112’yi ara.'],
-  [/carpinti|tansiyon\w* (yuksek|cik|dus)|ritim/, 'kardiyoloji', 'Çarpıntı ve tansiyon şikâyetlerine kardiyoloji ya da dahiliye bakar.'],
-  [/bel(im)? agri|diz|eklem|burk|omuz|sirt agri|ayak agri|kas agri/, 'ortopedi', 'Kemik, eklem ve burkulma şikâyetlerine ortopedi bakar.'],
-  [/bulanik gor|goz\w* (kiz|agri|yan|sul|bat)|gorme/, 'goz', 'Göz kızarıklığı, ağrısı ve görme şikâyetlerine göz hastalıkları bakar.'],
-  [/migren|bas\w* .{0,12}agri|bas\w* .{0,8}don|uyusma|unutkan|titreme/, 'noroloji', 'Uzun süren baş ağrısı, baş dönmesi ve uyuşmaya nöroloji bakar. İlk değerlendirmeyi aile hekimi de yapabilir.'],
-  [/(cocug|bebeg|oglum|kizim)\w*/, 'cocuk', 'Çocuklardaki şikâyetlere çocuk sağlığı bölümü bakar.'],
-  [/mide|karin|karn[iı]|ishal|kabiz|bulanti|kusma|oksur|grip|nezle|bogaz\w* agri|ates|halsiz|yorgun|seker|diyabet|kilo|tiroid|kansiz/, 'dahiliye', 'Bu şikâyetlere önce dahiliye (iç hastalıkları) ya da aile hekimi bakar.'],
-]
 const INFO: [RegExp, string][] = [
   [/ates/, 'Bol sıvı al, ince giyin ve dinlen. Üç aylıktan küçük bebekte ateş, üç günden uzun süren ateş, ense sertliği, döküntü veya bilinç bulanıklığı varsa beklemeden sağlık kuruluşuna başvur.'],
   [/grip|nezle|oksur|bogaz\w* agri/, 'Dinlenmek, sıvı almak ve ortamı havalandırmak çoğu üst solunum yolu enfeksiyonunda yeterlidir. Antibiyotik gribe etki etmez. Nefes darlığı, düşmeyen ateş veya bir haftada geçmeyen şikâyet varsa hekime görün.'],
@@ -46,9 +38,10 @@ const INFO: [RegExp, string][] = [
   [/burn\w* kan/, 'Dik otur, başını hafifçe öne eğ ve burnunun yumuşak kısmını 10 dakika aralıksız sık. Başını geriye atma. 20 dakikada durmuyorsa, darbe sonrasıysa veya kan sulandırıcı kullanıyorsan acile başvur.'],
   [/alerji|kasinti|dokuntu/, 'Yeni denediğin yiyecek, ilaç veya kozmetiği not et ve kullanmayı bırak. Yüzde, dilde şişme veya nefes darlığı olursa hemen 112’yi ara.'],
   [/uyku|uyuyam/, 'Her gün aynı saatte yatıp kalkmak, akşam kafein almamak ve ekranı erken bırakmak yardımcı olur. Uykusuzluk birkaç haftadan uzun sürerse aile hekimine danış.'],
+  [/\basi(m|si|lar\w*|yi)?\b/, 'Çocukluk çağı aşıları aile sağlığı merkezinde ücretsiz yapılır. Erişkinlerde grip, zatürre ve tetanos gibi aşıların gerekip gerekmediği yaşa, gebeliğe ve kronik hastalığa göre değişir. Aile hekimin aşı kaydına bakıp sana uygun olanları söyler.'],
   [/\bilac|\bdoz|parol|aspirin|ibuprofen|antibiyotik|agri kesici/, 'İlaç adı ve doz öneremem. Kullandığın ilaçlar, alerjilerin ve hastalıklarınla birlikte hekimine veya eczacına danış.'],
 ]
-export const STARTERS = ['Ankara’da şu an en sakin hastane hangisi?', 'Akşam 8’de acil ne kadar yoğun olur?', 'Dahiliye için en sakin saat ne zaman?', 'Belim ağrıyor, hangi bölüme gideyim?', 'Kan tahlilinden önce aç mı kalmalıyım?']
+export const STARTERS = ['Başım ağrıyor ve midem bulanıyor', 'Migren nedir?', 'Hangi doktora gitmeliyim?', 'Çocuğumun ateşi var', 'Ankara’da şu an en sakin hastane hangisi?', 'Dahiliye için en sakin saat ne zaman?']
 
 /** Soruda geçen şehir ("Ankara'da", "İstanbul için"). Yalnızca şehri belirten sorularda hastane adı aranmaz. */
 function findCity(q: string) { return Object.keys(CFG.cities).find(c => c === 'Ağrı' ? /\bagri ?(da|daki|ili|ilinde)\b/.test(q) : new RegExp('\\b' + norm(c) + '(?: ?(?:d|t)[ae]k?i?| ?(?:in|un|daki|deki))?\\b').test(q)) }
@@ -70,21 +63,28 @@ const ED = 'Acil bir durum varsa saati bekleme, 112’yi ara ya da en yakın aci
 /** Yalnızca acil belirti denetimi: sunucudaki yapay zekâ açıkken de her soruda önce bu çalışır. */
 export function urgent(text: string): Reply | null {
   const q = norm(text)
-  if (CRISIS.test(q)) return { kind: 'urgent', text: 'Bunu yazdığın için iyi ettin. Yalnız değilsin ve şu an yardım alabilirsin. Kendine zarar verme tehlikesi varsa hemen 112’yi ara ya da en yakın acil servise git. Güvendiğin birine haber ver ve yanında kalmasını iste.' }
+  if (CRISIS.test(q)) return { kind: 'urgent', text: CRISIS_TEXT }
+  // "Kalp krizi belirtileri nelerdir" gibi bilgi soruları acil sayılmaz; kişi kendi durumunu anlatıyorsa sayılır.
+  if (condOf(q) && /nedir|belirtileri|nasil anlas|ne demek|korun|nedenleri|hakkinda/.test(q) && !/\b(var|oluyor|suan|su an|geciriyor|yasiyor\w*|babam|annem|esim)\b/.test(q)) return null
   for (const [r, n] of URGENT) { const m = q.match(r); if (m && !/^\W*(yok|degil|olmadi)/.test(q.slice(m.index! + m[0].length).replace(/^\w*\s*/, ''))) return { kind: 'urgent', text: `${n} acil bir durum olabilir. Hemen 112’yi ara. Araba kullanma, yalnız kalma ve hastanelerin doluluğuna bakarak bekleme: acil servis hastaları tıbbi önceliğe göre alır.` } }
   return null
 }
-export async function answer(text: string, mem: Memory): Promise<Reply> {
+/** ai: sağlık sorularını dil modeli yanıtlayacaksa yalnızca yoğunluk soruları burada çözülür. */
+export async function answer(text: string, mem: Memory, ai = false): Promise<Reply> {
   const u = urgent(text); if (u) return u
   const q = norm(text), st = getState(), snap = st.snap!, named = findHosp(q), city = named ? HOSP[named].city : findCity(q), inCity = city && !named ? CFG.hospitals.filter(h => h.city === city) : [], id = named ?? inCity[0]?.id ?? (mem.hosp && HOSP[mem.hosp] ? mem.hosp : st.hosp), h = snap.hospitals[id], H = HOSP[id]
-  const direct = WORDS.find(([, r]) => r.test(q))?.[0], sym = SYMPTOM.find(([r]) => r.test(q)), info = INFO.find(([r]) => r.test(q))?.[1], w = findHour(q)
+  const direct = WORDS.find(([, r]) => r.test(q))?.[0], sym = symptoms(q).yes.length > 0, info = INFO.find(([r]) => r.test(q))?.[1], w = findHour(q)
   const dense = /yogun|dolu|bos|sakin|kalabalik|tenha|bekle|sira|kac (kisi|hasta|dakika|dk)|ne kadar sur|durum/.test(q), best = /en (sakin|bos|az|uygun|iyi|rahat|tenha)|ne zaman|kacta|hangi saat|saat kac/.test(q), which = /hangi(si)? .{0,12}hastane|hastane\w* hangi|hastaneler|nere(ye|de)|en yakin/.test(q)
   if (named || inCity.length) mem.hosp = id; if (direct) mem.dept = direct; const dept = direct ?? (dense || w || best ? mem.dept : undefined)
+  const own = sym || !!condOf(q)
+  if (city && own) mem.hosp = id
+  const data = (dense && !own) || (dense && /yogun|dolu|sakin|kalabalik|kac (kisi|hasta)/.test(q)) || (!own && !!(named || city)) || (which && /hastane/.test(q) && !own) || (!!direct && !!(w || (best && !/ne zaman (dokt|hekim)/.test(q))))
+  if (!ai) { const r = health(q, mem, data); if (r) return r }
   if (/randevu/.test(q) && !best && !w) return { kind: 'info', text: 'Randevuyu Merkezi Hekim Randevu Sistemi’nden alabilirsin: mhrs.gov.tr, MHRS mobil uygulaması ya da 182. Bu site randevu vermez, yalnızca yoğunluğu gösterir.', more: ['Dahiliye için en sakin saat ne zaman?'] }
-  if (/^(merhaba|selam|gunaydin|iyi (gunler|aksamlar))\b/.test(q) && q.length < 30) return { kind: 'info', text: 'Merhaba. Hastanelerin şu anki ve ilerideki yoğunluğunu, hangi bölüme gidebileceğini ve genel sağlık bilgisini sorabilirsin.', more: STARTERS.slice(0, 3) }
+  if (/^(merhaba|selam|gunaydin|iyi (gunler|aksamlar))\b/.test(q) && q.length < 30) return { kind: 'info', text: 'Merhaba. Şikâyetini anlat, seni doğru hekime yönlendireyim. Hastalıklar hakkında bilgi verebilir, hastanelerin şu anki ve ilerideki yoğunluğunu söyleyebilirim.', more: STARTERS.slice(0, 3) }
   if (/^(tesekkur|sag ?ol|eyvallah)/.test(q)) return { kind: 'info', text: 'Rica ederim, geçmiş olsun.' }
   const has = (x: string) => !dept || !!snap.hospitals[x].depts[dept], val = (r: HourRow) => at(r, dept ?? 'genel'), lbl = dept ? dname(dept).toLocaleLowerCase('tr').replace('ekg', 'EKG') : 'hastane geneli'
-  if (dept && !has(id) && !which && (dense || w || best)) { const o = near(id, 8).filter(x => has(x.id)).map(x => x.short); return { kind: 'data', text: `${H.name} içinde ${lbl} bölümü yok. Yakında bu bölümün olduğu hastaneler: ${o.slice(0, 4).join(', ')}.`, more: [`En sakin ${lbl} hangi hastanede?`] } }
+  if (dept && !has(id) && !which && (!sym || dense || w || best)) { const o = near(id, 8).filter(x => has(x.id)).map(x => x.short); return { kind: 'data', text: `${H.name} içinde ${lbl} bölümü yok. Yakında bu bölümün olduğu hastaneler: ${o.slice(0, 4).join(', ')}.`, more: [`En sakin ${lbl} hangi hastanede?`] } }
   if (city && !named && !inCity.length) return { kind: 'data', text: `${city} için kayıtlı hastane yok. Sistemdeki şehirler: ${cityList().join(', ')}. Yönetim, Hastaneler sayfasından yenisini ekleyebilir. Acil durumda 112’yi ara.` }
   // hastaneler arası karşılaştırma: anılan şehir, Türkiye geneli ya da seçili hastanenin yakını
   const pool = inCity.length ? inCity : /turkiye|butun hastane|tum hastane/.test(q) ? CFG.hospitals : near(id), where = inCity.length ? city! : pool === CFG.hospitals ? 'Türkiye' : 'yakındaki hastaneler'
@@ -113,11 +113,7 @@ export async function answer(text: string, mem: Memory): Promise<Reply> {
     return { kind: 'data', text: `${H.name}: genel doluluk ${pct(h.occ)}, ${low(h.occ)}. Acil servis ${pct(h.edOcc)}, ${low(h.edOcc)}. Acil doluluğu bir saat sonra ${pct(h.forecast.find(f => f.h === 60)?.v ?? h.edOcc)} bekleniyor.`, more: ['Akşam 8’de ne kadar yoğun olur?'], link: ['#saatler', 'Saat saat gör'] }
   }
   // şikâyet ve genel bilgi
-  if (sym || info) {
-    let s = info ?? ''; const d = sym?.[1]
-    if (sym && d) { mem.dept = d; s = `${sym[2]} ${s}`.trim(); const x = h.depts[d]; if (x) s += ` ${H.short} ${dname(d).toLocaleLowerCase('tr')} şu an ${x.open ? `${pct(x.occ)} dolu` : 'kapalı'}.` }
-    return { kind: 'info', text: s + ' Bu genel bilgidir, tanı yerine geçmez.', more: d ? [`${dname(d)} için en sakin saat ne zaman?`, 'Nasıl randevu alırım?'] : ['Nasıl randevu alırım?'] }
-  }
+  if (info) return { kind: 'info', text: info + ' Bu genel bilgidir, tanı yerine geçmez.', doc: mem.spec, more: ['Hangi doktora gitmeliyim?'] }
   if (dense) return { kind: 'data', text: `${H.name}: genel doluluk ${pct(h.occ)}, ${low(h.occ)}. Acil servis ${pct(h.edOcc)}, ${low(h.edOcc)}.`, more: STARTERS.slice(0, 2), link: ['#saatler', 'Saat saat gör'] }
-  return { kind: 'none', text: 'Bunu anlayamadım. Hastane yoğunluğu, belirli bir saatin tahmini, hangi bölüme gidileceği ve genel sağlık konularında yardımcı olabilirim.', more: STARTERS.slice(0, 4) }
+  return { kind: 'none', text: 'Bunu anlayamadım. Şikâyetini kısa bir cümleyle yazabilir, bir hastalığın adını sorabilir ya da hastane yoğunluğunu öğrenebilirsin.', more: STARTERS.slice(0, 4) }
 }

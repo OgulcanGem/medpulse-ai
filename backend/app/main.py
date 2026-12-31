@@ -65,7 +65,7 @@ async def hours(hosp:str):
         c=HOURS[hosp]=(world,now,asyncio.create_task(asyncio.to_thread(world.hours,hosp,world.h[hosp].state(),now)))
     try: return await asyncio.shield(c[2])
     except Exception: HOURS.pop(hosp,None); raise HTTPException(503,'Saatlik tahmin hesaplanamadı')
-class Turn(BaseModel): role:Literal['user','assistant']; content:str=Field(min_length=1,max_length=1500)
+class Turn(BaseModel): role:Literal['user','assistant']; content:str=Field(min_length=1,max_length=4000)
 class Ask(BaseModel): messages:list[Turn]=Field(min_length=1,max_length=16); hosp:str
 @app.post('/api/asistan')
 async def ask(b:Ask,req:Request):
