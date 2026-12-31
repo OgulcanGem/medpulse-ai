@@ -1,6 +1,7 @@
 """MedPulse API: /ws canlı veri, /api/* sorgular. Çalıştırma: uvicorn app.main:app"""
 import asyncio, contextlib, hmac, json, os, pathlib, secrets
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect, Header, Query
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from . import db
@@ -28,6 +29,9 @@ async def loop():
 async def life(app):
     global last; db.init(); last=world.snapshot(); t=asyncio.create_task(loop()); yield; t.cancel()
 app=FastAPI(title='MedPulse AI',lifespan=life)
+# Site başka bir adresten yayınlanıyorsa: MEDPULSE_ORIGINS="https://ornek.com,https://ikinci.com"
+ORIGINS=[o.strip().rstrip('/') for o in os.getenv('MEDPULSE_ORIGINS','').split(',') if o.strip()]
+if ORIGINS: app.add_middleware(CORSMiddleware,allow_origins=ORIGINS,allow_methods=['GET','POST'],allow_headers=['authorization','content-type'])
 def admin(token): return bool(token) and token in TOKENS
 def need(auth):
     if not admin((auth or '').removeprefix('Bearer ')): raise HTTPException(401,'Yönetim girişi gerekli')
@@ -56,7 +60,9 @@ async def ws(sock:WebSocket):
     global world
     await sock.accept()
     try:
-        a=admin((await asyncio.wait_for(sock.receive_json(),10)).get('token')); await sock.send_text(json.dumps(last if a else redact(last))); clients[sock]=a
+        tok=(await asyncio.wait_for(sock.receive_json(),10)).get('token'); a=admin(tok)
+        if tok and not a: await sock.close(4401); return
+        await sock.send_text(json.dumps(last if a else redact(last))); clients[sock]=a
         while True:
             c=await sock.receive_json()
             if not a: continue

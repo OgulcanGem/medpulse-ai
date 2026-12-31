@@ -23,7 +23,25 @@ Sistem tedaviyi erteleme önerisi üretmez. Ölçülen konumlarla tahmin edilen 
 1. **Tarayıcıda (GitHub Pages):** Simülasyon ve tahmin modeli tarayıcıda çalışır, sunucu gerekmez. Yönetim görünümü şifresiz açılır.
 2. **Sunucuyla:** FastAPI ve SimPy simülasyonu çalıştırır, veriyi WebSocket ile gönderir, ölçümleri PostgreSQL'e yazar. Vatandaşa kapalı veriler sunucudan hiç çıkmaz. Yönetim görünümü şifre ister.
 
-Site açılırken sunucuyu kendisi arar, bulamazsa birinci biçime geçer.
+Hangi biçimin kullanılacağını `sunucu.json` belirler (kaynakta `frontend/public/`, derlenmiş sitede `frontend/dist/` içinde). Dosyayı değiştirmek için siteyi yeniden derlemek gerekmez.
+
+| `kip` | Davranış |
+|---|---|
+| `otomatik` | Sunucu bulunursa bağlanır, bulunamazsa örnek veriyle çalışır |
+| `sunucu` | Yalnızca sunucu verisini gösterir, bağlantı yoksa bekler ve yeniden dener |
+| `ornek` | Sunucu aramaz, örnek veriyle çalışır (GitHub Pages bu ayarı kullanır) |
+
+Site ile sunucu farklı adreslerdeyse `adres` alanına sunucuyu yazın ve sunucuyu sitenin adresine izin vererek başlatın:
+
+```json
+{ "kip": "sunucu", "adres": "https://sunucu-adresiniz.com" }
+```
+
+```bash
+MEDPULSE_ORIGINS=https://site-adresiniz.com uvicorn app.main:app --host 0.0.0.0
+```
+
+Site HTTPS üzerinden açılıyorsa sunucu da HTTPS olmalıdır.
 
 ## Çalıştırma
 
@@ -35,7 +53,7 @@ docker compose up --build
 
 Ardından http://localhost:8000 adresini açın. Yönetim şifresi `medpulse-demo` olarak gelir. Değiştirmek için `MEDPULSE_ADMIN_PASSWORD` ortam değişkenini verin.
 
-Docker olmadan (Python 3.12, Node.js 22):
+Docker olmadan (Python 3.12, Node.js 22). Zip dosyasında `frontend/dist` hazır derlenmiş gelir, ilk satırı atlayabilirsiniz:
 
 ```bash
 cd frontend && npm ci && npm run build && cd ..

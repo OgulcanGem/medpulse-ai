@@ -10,7 +10,7 @@ const Acil = lazy(() => import('./pages/Acil')), Tahmin = lazy(() => import('./p
 const PAGES: Record<string, { n: string; C: ComponentType; admin?: boolean }> = { harita: { n: 'Harita', C: Harita }, ikiz: { n: 'Dijital ikiz', C: Ikiz }, acil: { n: 'Acil servis', C: Acil }, tahmin: { n: 'Tahmin', C: Tahmin }, akis: { n: 'Hasta akışı', C: Akis, admin: true }, simulasyon: { n: 'Simülasyon', C: Simulasyon, admin: true }, veri: { n: 'Veri', C: Veri } }
 const read = () => { const k = location.hash.slice(1); return PAGES[k] ? k : 'harita' }
 export default function App() {
-  const snap = useStore(s => s.snap), role = useStore(s => s.role), [page, setPage] = useState(read), [prog, setProg] = useState(0), main = useRef<HTMLElement>(null), P = PAGES[page]
+  const snap = useStore(s => s.snap), offline = useStore(s => s.offline), role = useStore(s => s.role), [page, setPage] = useState(read), [prog, setProg] = useState(0), main = useRef<HTMLElement>(null), P = PAGES[page]
   useEffect(() => { const f = () => { setPage(read()); scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const locked = P.admin && role !== 'yonetim'
   return <>
@@ -22,7 +22,8 @@ export default function App() {
       <div className="who seg" role="group" aria-label="Görünüm"><button aria-pressed={role === 'vatandas'} onClick={() => void setRole('vatandas')}>Vatandaş</button><button aria-pressed={role === 'yonetim'} onClick={() => void setRole('yonetim')}>Yönetim</button></div>
     </header>
     <main ref={main} key={page} className={'p-' + page}>
-      {!snap ? <p className="wait">Canlı veri hazırlanıyor</p> : locked ? <section className="card gate"><h1>{P.n}</h1><p>Bu ekran personel, hasta hareketi ve kapasite bilgisi içerdiği için yalnızca hastane yönetimine açık.</p><button className="btn" onClick={() => void setRole('yonetim')}>Yönetim görünümüne geç</button></section> : <Suspense fallback={<p className="wait">Açılıyor</p>}><P.C /></Suspense>}
+      {snap && offline && <p className="offl" role="status">Sunucu bağlantısı koptu, yeniden bağlanılıyor. Ekrandaki sayılar son alınan değerler.</p>}
+      {!snap ? <p className="wait">{offline ? 'Sunucuya ulaşılamıyor, yeniden deneniyor' : 'Canlı veri hazırlanıyor'}</p> : locked ? <section className="card gate"><h1>{P.n}</h1><p>Bu ekran personel, hasta hareketi ve kapasite bilgisi içerdiği için yalnızca hastane yönetimine açık.</p><button className="btn" onClick={() => void setRole('yonetim')}>Yönetim görünümüne geç</button></section> : <Suspense fallback={<p className="wait">Açılıyor</p>}><P.C /></Suspense>}
     </main>
     <footer className="bottom"><p>MedPulse AI, yarışma prototipi. Bütün sayılar simülasyon verisidir ve gerçek hastanelerin durumunu göstermez. Acil durumda 112’yi arayın.</p>{prog < 1 && <p>3D sahne yükleniyor, %{Math.round(prog * 100)}</p>}</footer>
     {snap && role === 'yonetim' && <Bar />}
